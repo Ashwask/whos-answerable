@@ -309,10 +309,10 @@ nav.bottom a{flex:1 1 0;min-width:0;font-size:12px}nav.bottom a b{display:block}
 @media (max-width:900px){.nat{grid-template-columns:repeat(2,1fr)}.mw-body{grid-template-columns:1fr}.quick{grid-template-columns:repeat(2,1fr)}.mw-head .ctrls{min-width:0;width:100%}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .schemebar{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink);margin:18px 0}.schemebar b{font-size:24px;color:var(--s1)}.schemebar span{flex:1;color:var(--muted)}.schemebar strong{color:var(--ink);margin-right:6px}.schemebar i{font-style:normal;color:var(--s1);font-size:20px}.schemebar:hover{border-color:var(--s1)}
+table.kv.fit{table-layout:fixed;width:100%}table.kv.fit td:last-child{width:120px;text-align:right;white-space:normal;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<div class="banner">PUBLIC BETA · From official records; items marked Reported come from news · <a href="https://github.com/Ashwask/whos-answerable/issues/new" target="_blank" rel="noopener" style="color:inherit">Report an error</a></div>
 <div class="wrap" id="app"></div>
 <nav class="bottom" id="nav">
   <a href="#/" data-k="india"><b>◎</b>India</a>
@@ -434,7 +434,7 @@ const SEARCH = [
 const $ = s => document.querySelector(s);
 const badge = v => `<span class="v ${v}">${VERDICT[v]}</span>`;
 const srcList = keys => keys.map(k => `<div class="src"><a href="${SRC[k].u}" target="_blank" rel="noopener">${SRC[k].t}</a></div>`).join("");
-const brand = `<a class="brand" href="#/"><span class="mast">Who's <em>Answerable</em></span><span class="kn">ಯಾರು ಹೊಣೆ? <b>India · data Dec 2026</b></span></a><button class="theme-t" onclick="toggleTheme()" aria-label="Toggle light or dark">◐ Theme</button>`;
+const brand = `<a class="brand" href="#/"><span class="mast">Who's <em>Answerable</em></span><span class="kn"><b>India · data Dec 2026</b></span></a><button class="theme-t" onclick="toggleTheme()" aria-label="Toggle light or dark">◐ Theme</button>`;
 const topbar = (href,label) => `<header class="top">${brand}${href?`<a class="back" href="${href}">← ${label}</a>`:""}</header>`;
 const row = (href,name,role,line,right) => { const t=href?"a":"div"; return `<${t} class="row" ${href?`href="${href}"`:""}><div class="who"><div class="name">${name}</div>${role?`<div class="role">${role}</div>`:""}${line?`<div class="line">${line}</div>`:""}</div>${right}</${t}>`; };
 const theirSide = txt => `<div class="card"><div class="kicker">Their side</div><p style="margin:6px 0 0">${txt}</p></div>`;
@@ -1213,7 +1213,7 @@ function ward(id){
    ["Minister, Bengaluru Development",BLRTOP.dev[0],"portfolio covers GBA, corporations, BWSSB","reported"],
    ["Chief Minister",`<a href="#/person/cm">${CMTAG[0]}</a>`,CMTAG[1],"record"]];
   return topbar("#/city","Bengaluru")+`<p class="note" style="margin:0">Ward ${w.id.split("-")[1]} · ${esc(w.c)} Corporation · ${esc(w.ac)} · ${w.pop?w.pop.toLocaleString("en-IN")+" residents":""}</p>
-  <h1>${esc(w.n)} <span class="note" style="font-size:.5em;font-weight:500">${esc(w.kn||"")}</span></h1>
+  <h1>${esc(w.n)}</h1>
   ${w.id==="3-28"?`<p class="note">Byrathi lies outside the old BBMP limits, so it has no city works bills before 2025.</p>`:""}${w.id==="1-4"?`<div class="card" style="padding:12px 16px">${row("#/street/west","Kumara Park deep dive","Named contractors per service, officer timeline, street-level works","",`<span class="chev">›</span>`)}</div>`:""}
   <div class="kpis"><div class="kpi"><span>Paid since 2015</span><b>₹${w.cr.toFixed(1)} cr</b><small>area estimate</small></div>
    <div class="kpi"><span>Per resident</span><b>${perRes(w)?"₹"+Math.round(perRes(w)).toLocaleString("en-IN"):"NF"}</b><small>since 2015</small></div>
@@ -1623,7 +1623,7 @@ function inState(st){
 
 /*NATIONAL*/
 // ---------- National pages: state > district > gram panchayat, loaded per file ----------
-const JC={}; const getJSON=p=>JC[p]||(JC[p]=fetch(p+(p.includes("?")?"":"?v=20261212d")).then(r=>{if(!r.ok)throw new Error(p+" "+r.status);return r.json()}));
+const JC={}; const getJSON=p=>JC[p]||(JC[p]=fetch(p+(p.includes("?")?"":"?v=20261212e")).then(r=>{if(!r.ok)throw new Error(p+" "+r.status);return r.json()}));
 let STAB=null; const VIEW={};
 async function preload(r,a,b,c){
   if(r==="sources"){VIEW.fresh=await getJSON("data/in/freshness.json").catch(()=>null);}
@@ -1651,6 +1651,7 @@ async function preload(r,a,b,c){
   if(r==="g"&&a!=="KA"){VIEW.gg=await getJSON(`data/ground/gp/${a}/${b}.json`).catch(()=>null);}
   if(r==="karnataka"||r==="district"||r==="city"){VIEW.rep=await getJSON("data/in/reports/KA.json").catch(()=>null);}
   if(r==="schemes"){SCH=SCH||await getJSON("data/ground/schemes.json");}
+  if(r==="t"){VIEW.towns=await getJSON(`data/in/town/${a}.json`).catch(()=>null);CITYBB=CITYBB||await getJSON("data/city/bbox.json").catch(()=>[]);}
   if(r==="mp"){VIEW.mp=await getJSON(`data/in/mp/${a}.json`).catch(()=>null);}
   if(r==="in"){VIEW.dcs=await getJSON("data/in/dcs.json").catch(()=>null);const ab=STAB[a]; VIEW.idx=ab?await getJSON(`data/gp/${ab}/index.json`).catch(()=>null):null;}
   if((r==="d"||r==="g")&&a!=="KA"){VIEW.idx=await getJSON(`data/gp/${a}/index.json`); VIEW.dist=await getJSON(`data/gp/${a}/${b}.json`);}
@@ -1787,7 +1788,7 @@ function ulbStateCard(s,dn){const U=VIEW.ulb; if(!U||!U.rows.length) return "";
   return `<div class="card"><p class="ct">Towns and cities${dn?" in "+esc(dn):""}: what each council earns and spends</p><p class="cs">${R.length} urban local bodies · ${inc?Math.round(own/inc*100):"NF"}% of their income is raised locally (taxes, fees, rents); the rest is grants · latest audited year per town</p>
    <div class="grid2"><div><p class="note" style="margin:0 0 6px">Total income, ₹ crore</p>${hbar(top.map(r=>[r[0],r[5]||0]),{fmt:v=>"₹"+fmtN(Math.round(v)),lw:230,W:560,bh:12,gap:6,tip:r=>{const u=R.find(x=>x[0]===r[0]);return `${u[0]} (${u[4]}): income ₹${u[5]} cr, own revenue ₹${u[6]} cr, grants ₹${u[7]} cr, spent ₹${u[8]} cr`}})}</div>
    <div><p class="note" style="margin:0 0 6px">Raised locally, % of income</p>${hbar(top.map(r=>[r[0],r[5]?Math.round(r[6]/r[5]*100):0]),{fmt:v=>v+"%",lw:230,W:560,bh:12,gap:6,tip:r=>r[0]+": "+r[1]+"% raised locally"})}</div></div>
-   <details class="past"><summary>All ${R.length} towns and cities</summary><table class="kv"><tr><th>Council</th><th>Year</th><th class="num">Income</th><th class="num">Own revenue</th><th class="num">Spent</th></tr>${R.map(r=>`<tr><td>${esc(r[0])}<div class="note">${esc(r[1]||"")} · ${esc(r[2])}${r[3]?" · population "+fmtN(r[3]):""}</div></td><td>${esc(r[4]||"")}</td><td class="num">₹${r[5]} cr</td><td class="num">₹${r[6]} cr</td><td class="num">₹${r[8]} cr</td></tr>`).join("")}</table></details>
+   <details class="past"><summary>All ${R.length} towns and cities</summary><table class="kv"><tr><th>Council</th><th>Year</th><th class="num">Income</th><th class="num">Own revenue</th><th class="num">Spent</th></tr>${R.map(r=>`<tr><td><a href="#/t/${VIEW.elab||""}/${r[9]}">${esc(r[0])}</a><div class="note">${esc(r[1]||"")} · ${esc(r[2])}${r[3]?" · population "+fmtN(r[3]):""}</div></td><td>${esc(r[4]||"")}</td><td class="num">₹${r[5]} cr</td><td class="num">₹${r[6]} cr</td><td class="num">₹${r[8]} cr</td></tr>`).join("")}</table></details>
    <p class="note">Source: CityFinance (Ministry of Housing and Urban Affairs) municipal accounts, via bharatlas, as of 12 Dec 2026. Each town shows its latest year with standardised accounts; many towns have not filed beyond 2022-23.</p></div>`;}
 /*END ULBN*/
 
@@ -1897,7 +1898,7 @@ function docsCard(place){const R=VIEW.rep; if(!R) return "";
 // ---------- Scheme delivery per district (data.gov.in: PMGSY daily, JJM daily, SBM-G) ----------
 function deliveryCard(dt,place){const D=VIEW.dlv; const x=D&&D.d[String(dt)]; if(!x) return ""; const M=D.meta;
   const bar=(a,b)=>b?`<div class="mini"><i style="width:${Math.min(100,a/b*100).toFixed(1)}%"></i></div>`:"";
-  return `<div class="card"><p class="ct">Did the schemes deliver in ${esc(place)}?</p><p class="cs">Official scheme progress for this district, latest published</p><table class="kv">
+  return `<div class="card"><p class="ct">Did the schemes deliver in ${esc(place)}?</p><p class="cs">Official scheme progress for this district, latest published</p><table class="kv fit">
    ${x.pm?`<tr><td>Rural roads (PMGSY): km completed of km sanctioned<div class="note">${fmtN(x.pm[1])} of ${fmtN(x.pm[0])} works · ₹${fmtN(x.pm[5])} cr spent of ₹${fmtN(x.pm[4])} cr sanctioned · as of ${esc(M.pmgsy.as_of)}</div>${bar(x.pm[3],x.pm[2])}</td><td class="num">${fmtN(x.pm[3])} / ${fmtN(x.pm[2])} km</td></tr>`:""}
    ${x.jj?`<tr><td>Rural homes with a tap connection, as recorded habitation by habitation (Jal Jeevan Mission)<div class="note">${fmtN(x.jj[1])} of ${fmtN(x.jj[0])} households across ${fmtN(x.jj[4])} habitations${x.jj[3]?` · ${fmtN(x.jj[3])} habitations flagged for water contamination`:""} · as of ${esc(M.jjm.as_of)}. This habitation-level count can differ from the JJM dashboard headline.</div>${bar(x.jj[1],x.jj[0])}</td><td class="num">${x.jj[2]}%</td></tr>`:""}
    ${x.sb?`<tr><td>Household toilets built (Swachh Bharat, rural) of target<div class="note">as of ${esc([].concat(M.sbm.as_of)[0])}: the newest record in the official feed</div>${bar(x.sb[1],x.sb[0])}</td><td class="num">${x.sb[2]}%</td></tr>`:""}
@@ -1989,6 +1990,11 @@ const SRCREG=[
  ["Ground","Health, schools, ponds, police, hazards","bharatlas layers: health registry, UDISE+, Jal Jeevan Mission, Amrit Sarovar, BIS seismic, flood inventory, GSI landslides, CGWB","Official","varies by layer"],
  ["Ground","Live warnings, air and heat","mugilu (urbanmorph): NDMA/IMD SACHET, CPCB via OAQ, Open-Meteo, ERA5, NASA FIRMS. Informational, not for emergencies","Official / modelled","live"],
  ["Schemes","10,493 government schemes","The Schemes Register (urbanmorph/schemes, CC BY 4.0) from myScheme, DBT Bharat, budgets","Official","4 Dec 2026"]];
+const DISCLAIMER=`<div class="card" style="border-color:var(--amber)"><p class="ct">Disclaimer</p>
+ <p class="note" style="margin:4px 0">This is a public beta. Figures come from official government records and are labelled by evidence: Official record, Audit finding, Self-declared (election affidavits), or Reported (news). Items marked Reported are not official.</p>
+ <p class="note" style="margin:4px 0">MPs, MLAs, seats and District Collectors were checked against official sources in December 2026. Contractor and ward data are partly unverified; some city ward maps are older than the current council and are marked on their pages.</p>
+ <p class="note" style="margin:4px 0">Pending criminal cases are allegations, not findings of guilt. Junior staff are shown as assigned, with no verdict. Live warnings are informational and not for emergencies.</p>
+ <p class="note" style="margin:8px 0 0"><a href="https://github.com/Ashwask/whos-answerable/issues/new" target="_blank" rel="noopener">Report an error</a></p></div>`;
 function sourceRegister(){const g=[...new Set(SRCREG.map(r=>r[0]))];
  return `<div class="card"><p class="ct">Every source behind this site</p><p class="cs">${SRCREG.length} datasets. Each figure on every page comes from one of these.</p>${g.map(k=>`<p class="lgl" style="margin:12px 0 4px">${k}</p><table class="kv">${SRCREG.filter(r=>r[0]===k).map(r=>`<tr><td>${esc(r[1])}<div class="note">${esc(r[2])}</div></td><td>${esc(r[3])}</td><td class="num">${esc(r[4])}</td></tr>`).join("")}</table>`).join("")}</div>`;}
 const SRC_NOTE=/^\s*(Sources?\b|Source data|Works and agreements|Quoted from|Results from ECI|Official procurement|Contains data from|Collector: as printed|ZP CEO from|PDO, President|MLA and MP from|Constituencies are from|Officers shown as assigned, no verdicts\. MLA|Ward works, bills and budgets|Winning bid usually|Context, not a verdict|\(?Sources|.*via bharatlas|.*via mugilu)/i;
@@ -1997,7 +2003,7 @@ function stripSources(root){root.querySelectorAll("p.note, p.cs").forEach(p=>{if
 
 /*LOCATE*/
 // ---------- Ground-up search: pincode, street or landmark (OpenStreetMap), or my location -> exact ward or nearest panchayat ----------
-const V="?v=20261212d";
+const V="?v=20261212e";
 let CITYBB=null; const PTS={}, PINS={};
 function pip(x,y,d){let inside=false;d.split(/(?=M)/).forEach(sub=>{const p=sub.replace(/[MZ]/g,"").split("L").map(t=>t.split(",").map(Number)).filter(a=>a.length===2&&!isNaN(a[0]));for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))inside=!inside}});return inside}
 const abByName=n=>{const k=nkx(n||"");const s=INDIA.states.find(x=>nkx(x.n)===k||k.includes(nkx(x.n))||nkx(x.n).includes(k));return s&&s.ab};
@@ -2032,7 +2038,8 @@ function myLocation(){if(!navigator.geolocation) return toast("Location is not a
 
 /*HOME2*/
 // ---------- Landing page: one question, numbers first, interactive map ----------
-const NAT=[["543","MPs","with their fund spending","#/states"],["683","District Collectors","named from official sites","#/states"],["2.27 lakh","village panchayats","each with its own page","#/find"],["146","cities","ward by ward","#/find"],["38.8%","of MP funds","actually paid out this term","#/india/mpl,all"],["692","audit findings","by the CAG on public works","#/states"]];
+const NAT=[["543","MPs","with their fund spending","#/states"],["4,123","MLAs","from ECI results","#/states"],["683","District Collectors","named from official sites","#/states"],["2.27 lakh","village panchayats","each with its own page","#/find"],["5.82 lakh","villages","searchable by name","#/find"],["5,191","town councils","money in and out, schemes","#/find"],
+ ["146","cities","ward by ward","#/find"],["38.8%","of MP funds","actually paid out this term","#/india/mpl,all"],["1.25 lakh","payments","to named vendors from MP funds","#/india/mpl,all"],["87.2%","of panchayat grants","released by the Centre, 2021-26","#/india/fcrel,all"],["93.4%","of rural roads","sanctioned under PMGSY are built","#/india/pmg,all"],["692","audit findings","by the CAG on public works","#/states"]];
 function homeTiles(){return `<div class="nat">${NAT.map((n,i)=>`<a class="natt" href="${n[3]}" style="--i:${i}"><b data-count="${esc(n[0])}">${esc(n[0])}</b><span>${esc(n[1])}</span><small>${esc(n[2])}</small></a>`).join("")}</div>`;}
 function statePanelHtml(s){if(!s) return `<p class="note" style="margin:0">Hover or tap a state</p>`;
   const kv=[["MP fund paid out",s.mpl!=null?s.mpl+"%":"NF"],["Panchayat grants released",s.fcrel!=null?s.fcrel+"%":"NF"],["Collectors named",s.dcn!=null?s.dcn:"NF"],["Rural jobs spend",s.mg?"₹"+fmtN(Math.round(s.mg[0]))+" cr":"NF"],["Rural roads awarded",s.pmg?fmtN(s.pmg)+" km":"NF"],["Gram panchayats",s.gp?fmtN(s.gp):"NF"]];
@@ -2063,6 +2070,26 @@ function wireHome(){const P=document.getElementById("statepanel"); if(!P) return
     const step=t=>{const p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);el.textContent=fmt(target*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});}
 /*END HOME2*/
 
+/*TOWN*/
+// ---------- Town council page: money in and out, Swachh Bharat, PMAY-Urban, AMRUT works ----------
+function townPage(ab,id){const T=VIEW.towns&&VIEW.towns[id]; const st=INDIA.states.find(s=>s.ab===ab); if(!T) return st?inState(st.st):indiaHome();
+  const yrs=Object.keys(T.series||{}).sort(), ser=yrs.map(y=>["'"+y.slice(5,7),T.series[y][0]||0]);
+  const k=(l,v,s)=>`<div class="kpi"><span>${l}</span><b>${v}</b><small>${s||""}</small></div>`;
+  const city=CITYBB&&CITYBB.find(c=>nkx(c[6])===nkx(T.n.replace(/\b(municipal corporation|municipal council|nagar nigam|city corporation|corporation)\b/ig,"")));
+  return topbar(st?"#/in/"+st.st:"#/",st?st.n:"India")+`<p class="note" style="margin:0">${esc(T.type||"Town council")} · ${esc(T.dt||"")} · ${esc(st?st.n:ab)}</p><h1>${esc(T.n)}</h1>
+  ${T.status==="np"?`<div class="card locnote"><b>This council has not published accounts on CityFinance.</b></div>`:""}
+  <div class="kpis">${k("Income",T.inc!=null?"₹"+fmtN(Math.round(T.inc))+" cr":"NF",T.fy?"year "+T.fy:"")}${k("Spent",T.exp!=null?"₹"+fmtN(Math.round(T.exp))+" cr":"NF",T.om!=null?"₹"+fmtN(Math.round(T.om))+" cr on operations and maintenance":"")}${k("Raised locally",T.inc&&T.own!=null?Math.round(T.own/T.inc*100)+"%":"NF","taxes, fees, rents; the rest is grants")}${k("People",T.pop?fmtN(T.pop):"NF",T.wards?T.wards+" wards":"")}</div>
+  ${city?`<a class="schemebar" href="#/c/${city[0]}"><b>⌖</b><span><strong>Find your ward</strong> ${esc(city[6])} ward map, with officers and corporators</span><i>→</i></a>`:""}
+  <div class="grid2">${ser.length>1?`<div class="card"><p class="ct">Income, year by year</p><p class="cs">₹ crore</p>${cols(ser,{fmt:v=>fmtN(Math.round(v)),tip:r=>"FY ending 20"+r[0].slice(1)+": ₹"+fmtN(Math.round(r[1]))+" cr"})}</div>`:""}
+   <div class="card"><p class="ct">Did the schemes deliver here?</p><p class="cs">Official scheme progress for this council</p><table class="kv fit">
+    ${T.sbm?`<tr><td>Swachh Bharat (Urban) certification<div class="note">${esc(T.sbm[1]?"certified "+T.sbm[1]:"")}${T.sbm[2]?" · "+esc(T.sbm[2]):""}</div></td><td class="num">${esc(T.sbm[0]||"NF")}</td></tr>`:""}
+    ${T.gfc!=null?`<tr><td>Garbage-free city rating</td><td class="num">${esc(String(T.gfc))} star</td></tr>`:""}
+    ${T.pmay?`<tr><td>Houses for the urban poor (PMAY-U): completed of sanctioned<div class="note">${fmtN(T.pmay[1]||0)} construction started · central aid released ₹${T.pmay[3]??"NF"} cr · as of ${esc(T.pmay[4]||"")}</div>${T.pmay[0]?`<div class="mini"><i style="width:${Math.min(100,(T.pmay[2]||0)/T.pmay[0]*100).toFixed(0)}%"></i></div>`:""}</td><td class="num">${fmtN(T.pmay[2]||0)} / ${fmtN(T.pmay[0]||0)}</td></tr>`:""}
+    ${T.amrut?`<tr><td>Water and sewerage projects (AMRUT)</td><td class="num">${T.amrut[0]} · ₹${fmtN(Math.round(T.amrut[1]||0))} cr</td></tr>`:""}
+    ${!T.sbm&&!T.pmay&&!T.amrut?`<tr><td colspan="2" class="note">No scheme records matched to this council.</td></tr>`:""}</table></div></div>
+  ${T.amrut&&T.amrut[2].length?`<div class="card"><p class="ct">AMRUT projects here</p><p class="cs">Largest first, with status</p><table class="kv">${T.amrut[2].map(p=>`<tr><td>${esc(p[0])}<div class="note">${esc(p[3])} · ${esc(p[4])}</div></td><td>${esc(p[2])}</td><td class="num">${p[1]!=null?"₹"+p[1]+" cr":""}</td></tr>`).join("")}</table></div>`:""}`;}
+/*END TOWN*/
+
 // ---------- Data loader: each dataset is a separate file, fetched only when a page needs it ----------
 const DATA_BASE="data/ka/"; const DPATH={INDIA:"data/in/india.json"};
 let KPPP=null;
@@ -2070,8 +2097,8 @@ let GPX=null;
 const SET={GPX:v=>GPX=v,INDIA:v=>INDIA=v,KPPP:v=>KPPP=v,TRAIL:v=>TRAIL=v,KAGP:v=>KAGP=v,WARDWORKS:v=>WARDWORKS=v,GPROAD:v=>GPROAD=v,CITY:v=>CITY=v,WARDOFF:v=>WARDOFF=v,BUDGET:v=>BUDGET=v,CITYSHAPES:v=>CITYSHAPES=v,STATEAFF:v=>STATEAFF=v,ROADS:v=>ROADS=v,KASHAPES:v=>KASHAPES=v,ULBFIN:v=>ULBFIN=v};
 const AFTER={ULBFIN:()=>{const seen=new Set();ulbRows=ULBFIN.rows.filter(r=>r[2]&&!seen.has(r[0])&&seen.add(r[0]))},KAGP:()=>{GPI=Object.fromEntries(KAGP.gps.map(g=>[g[0],g]))}};
 const LOADED={}, ALLDS=["GPX","INDIA","KPPP","TRAIL", "KAGP", "WARDWORKS", "GPROAD", "CITY", "WARDOFF", "BUDGET", "CITYSHAPES", "STATEAFF", "ROADS", "KASHAPES", "ULBFIN"];
-const NEEDS={"":["INDIA"],sources:["INDIA"],states:["INDIA"],find:["INDIA"],schemes:["INDIA"],mp:["INDIA"],c:["INDIA"],w:["INDIA"],india:["INDIA"],in:["INDIA"],d:["INDIA"],g:["INDIA"],ka:[],how:[],heads:[],state:[],seats:[],dcs:[],contractors:[],map:["ROADS"],karnataka:["KASHAPES"],district:["KAGP","ULBFIN","KASHAPES","KPPP"],gp:["KAGP","GPROAD","GPX"],ulbs:["ULBFIN"],declared:["STATEAFF","CITY"],rep:["STATEAFF","CITY"],mla:["STATEAFF","CITY"],city:["CITY","CITYSHAPES","WARDOFF","BUDGET"],promises:["BUDGET","CITY","WARDWORKS","TRAIL"]};
-function need(list){return Promise.all(list.filter(n=>!LOADED[n]).map(n=>LOADED[n]=fetch((DPATH[n]||DATA_BASE+n+".json")+"?v=20261212d").then(r=>r.json()).then(v=>{SET[n](v);AFTER[n]&&AFTER[n]()})))}
+const NEEDS={"":["INDIA"],t:["INDIA"],sources:["INDIA"],states:["INDIA"],find:["INDIA"],schemes:["INDIA"],mp:["INDIA"],c:["INDIA"],w:["INDIA"],india:["INDIA"],in:["INDIA"],d:["INDIA"],g:["INDIA"],ka:[],how:[],heads:[],state:[],seats:[],dcs:[],contractors:[],map:["ROADS"],karnataka:["KASHAPES"],district:["KAGP","ULBFIN","KASHAPES","KPPP"],gp:["KAGP","GPROAD","GPX"],ulbs:["ULBFIN"],declared:["STATEAFF","CITY"],rep:["STATEAFF","CITY"],mla:["STATEAFF","CITY"],city:["CITY","CITYSHAPES","WARDOFF","BUDGET"],promises:["BUDGET","CITY","WARDWORKS","TRAIL"]};
+function need(list){return Promise.all(list.filter(n=>!LOADED[n]).map(n=>LOADED[n]=fetch((DPATH[n]||DATA_BASE+n+".json")+"?v=20261212e").then(r=>r.json()).then(v=>{SET[n](v);AFTER[n]&&AFTER[n]()})))}
 let SEARCHIX=null;
 const GLOSS={"AE": "Assistant Engineer: the junior engineer on the ground for your ward", "AEE": "Assistant Executive Engineer: supervises ward engineers", "EE": "Executive Engineer: approves and signs off works for a division", "SE": "Superintending Engineer: oversees several divisions", "CE": "Chief Engineer: heads engineering for a city body or department", "DDO": "Drawing and Disbursing Officer: the officer who releases the payment", "ECV": "Estimated Contract Value: the government's own cost estimate before bidding", "MPLADS": "MP Local Area Development Scheme: Rs 5 crore a year each MP can recommend for local works", "MGNREGA": "Rural job guarantee: 100 days of paid work a year for rural households", "PMGSY": "Pradhan Mantri Gram Sadak Yojana: the national rural roads programme", "JJM": "Jal Jeevan Mission: the national scheme for tap water to every rural home", "SAGY": "Sansad Adarsh Gram Yojana: an MP adopts a village to develop it as a model", "ZP": "Zilla Panchayat: the elected district-level rural council", "GP": "Gram Panchayat: the elected village council", "PDO": "Panchayat Development Officer: the government officer who runs a gram panchayat", "EO": "Executive Officer: the officer who runs a taluk panchayat", "DC": "Deputy Commissioner: the district's top administrator (also called Collector or DM)", "CEO": "Chief Executive Officer", "GBA": "Greater Bengaluru Authority: the body over Bengaluru's five city corporations", "BWSSB": "Bengaluru Water Supply and Sewerage Board", "BSWML": "Bengaluru Solid Waste Management Ltd: runs garbage collection", "ULB": "Urban Local Body: a city or town council", "ACS": "Additional Chief Secretary: the senior-most officer of a state department", "PS": "Principal Secretary: a senior officer heading a state department", "RDPR": "Rural Development and Panchayat Raj department", "PWD": "Public Works Department: builds and maintains state roads and buildings", "KPPP": "Karnataka Public Procurement Portal: where state tenders are published", "RTGS": "Bank transfer record: proof the payment was actually made", "IAS": "Indian Administrative Service officer", "KAS": "Karnataka Administrative Service officer", "LGD": "Local Government Directory: the official code list for every village and district", "AC": "Assembly constituency: the area that elects one MLA", "PC": "Parliamentary constituency: the area that elects one MP", "MLA": "Member of the Legislative Assembly (state)", "MP": "Member of Parliament", "CM": "Chief Minister", "SWM": "Solid waste management"};
 const GLRE=new RegExp("\\b("+Object.keys(GLOSS).sort((a,b)=>b.length-a.length).join("|")+")\\b","g");
@@ -2117,7 +2144,7 @@ async function render(){
     case "gp": html=gpPage(a); key="find"; break;
     case "rep": html=repPage(a,location.hash.split("/")[3]); key="state"; break;
     case "ward": html=ward(a); key="find"; break;
-    case "sources": html=`<div id="srcpage">${sources()}<div class="card"><p class="ct">What is live, state by state</p><p class="cs"><b>${INDIA.states.filter(chainLive).length} of ${INDIA.states.length}</b> states and UTs have every link in the chain named from official records · ● complete · ◐ named but partial · ○ being collected</p>${coverageTable()}</div>${sourceRegister()}${freshnessCard()}</div>`; key="sources"; break;
+    case "sources": html=`<div id="srcpage">${DISCLAIMER}${sources()}<div class="card"><p class="ct">What is live, state by state</p><p class="cs"><b>${INDIA.states.filter(chainLive).length} of ${INDIA.states.length}</b> states and UTs have every link in the chain named from official records · ● complete · ◐ named but partial · ○ being collected</p>${coverageTable()}</div>${sourceRegister()}${freshnessCard()}</div>`; key="sources"; break;
     case "state": html=state(a); key="state"; break;
     case "seats": html=seats(); key="state"; break;
     case "dcs": html=dcs(); key="state"; break;
@@ -2127,6 +2154,7 @@ async function render(){
     case "india": html=indiaHome(a); key="india"; break;
     case "in": html=inState(a); key="statesel"; break;
     case "mp": html=mpPage(a); key="india"; break;
+    case "t": html=townPage(a,location.hash.split("/")[3]); key="find"; break;
     case "states": html=statesPage(); key="statesel"; break;
     case "find": html=findPage(); key="find"; break;
     case "schemes": html=schemesPage(location.hash.split("/").slice(2).join("/")); key="india"; break;
@@ -2136,7 +2164,7 @@ async function render(){
     case "g": {const p=location.hash.split("/"); html=gpN(p[2],p[3],p[4]);} key="india"; break;
     default: html=indiaHome(); key="india";
   }
-  $("#app").className=["state","seats","dcs","contractors","map","street","sources","city","ward","karnataka","district","mla","declared","rep","heads","promises","ulbs","gp","india","in","d","g","mp","c","w","schemes","states","find",""].includes(r||"")?"wrap wide":"wrap";
+  $("#app").className=["state","seats","dcs","contractors","map","street","sources","city","ward","karnataka","district","mla","declared","rep","heads","promises","ulbs","gp","india","in","d","g","mp","c","w","schemes","states","find","t",""].includes(r||"")?"wrap wide":"wrap";
   html=noteBanner()+html;
   $("#app").innerHTML=html; if(r!=="sources") stripSources($("#app")); glossify($("#app")); window.scrollTo(0,0);
   [...$("#app").children].forEach((el,i)=>el.style.setProperty("--i",Math.min(i,14)));
