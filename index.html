@@ -309,7 +309,7 @@ nav.bottom a{flex:1 1 0;min-width:0;font-size:12px}nav.bottom a b{display:block}
 @media (max-width:900px){.nat{grid-template-columns:repeat(2,1fr)}.mw-body{grid-template-columns:1fr}.quick{grid-template-columns:repeat(2,1fr)}.mw-head .ctrls{min-width:0;width:100%}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .schemebar{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink);margin:18px 0}.schemebar b{font-size:24px;color:var(--s1)}.schemebar span{flex:1;color:var(--muted)}.schemebar strong{color:var(--ink);margin-right:6px}.schemebar i{font-style:normal;color:var(--s1);font-size:20px}.schemebar:hover{border-color:var(--s1)}
-table.kv.fit{table-layout:fixed;width:100%}table.kv.fit td:first-child,table.kv.wrap td:first-child{white-space:normal;width:auto;overflow-wrap:anywhere}table.kv.wrap td{vertical-align:top}table.kv.wrap td.num{white-space:nowrap}table.kv.fit td:last-child{width:120px;text-align:right;white-space:normal;overflow-wrap:anywhere}
+table.kv.fit{table-layout:fixed;width:100%}table.kv.fresh{table-layout:fixed;width:100%}table.kv.fresh td{vertical-align:top;white-space:normal;overflow-wrap:anywhere;padding:10px 8px}table.kv.fresh td:first-child{width:45%;color:var(--ink)}table.kv.fresh td:first-child .v{margin-top:6px;display:inline-block}table.kv.fit td:first-child,table.kv.wrap td:first-child{white-space:normal;width:auto;overflow-wrap:anywhere}table.kv.wrap td{vertical-align:top}table.kv.wrap td.num{white-space:nowrap}table.kv.fit td:last-child{width:120px;text-align:right;white-space:normal;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1129,8 +1129,20 @@ const CORE_SRC=[
  ["urbanmorph/city: GBA corporation budgets and budget speeches 2026-27","https://github.com/urbanmorph/city","Budget vs paid, budget-speech promises","Structured from OpenCity's budget documents."],
  ["News and civic reports (Deccan Herald, The News Minute, Citizen Matters, others)","https://www.deccanherald.com","Context, incidents, their side","Reported tier only: shown, never used in rankings."]
 ];
+function licenceCard(){const L=[
+ ["Bengaluru bills, tenders, grievances, Karnataka works (Vonter)","ODbL 1.0","https://opendatacommons.org/licenses/odbl/1-0/"],
+ ["City ward officers and corporators (Vonter/city-officials)","GPL-3.0","https://www.gnu.org/licenses/gpl-3.0.html"],
+ ["Map data © OpenStreetMap contributors","ODbL 1.0","https://www.openstreetmap.org/copyright"],
+ ["Rural road contractors (India Data Portal, ISB)","ODC-BY","https://opendatacommons.org/licenses/by/"],
+ ["The Schemes Register (urbanmorph/schemes)","CC BY 4.0","https://creativecommons.org/licenses/by/4.0/"],
+ ["Panchayat, village and district layers (bharatlas)","CC0 / GODL-India, per layer","https://bharatlas.com/layers"],
+ ["Government datasets (data.gov.in and others)","GODL-India","https://www.data.gov.in/Godl"],
+ ["OpenCity datasets","CC0","https://creativecommons.org/publicdomain/zero/1.0/"]];
+ return `<div class="card"><p class="ct">Licence</p><p class="cs">Open source: free to share and adapt, not for commercial use, with credit</p>
+ <p style="margin:8px 0;font-size:14px">Code, design, text and compiled data on this site: <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)</a>. Source code: <a href="https://github.com/Ashwask/whos-answerable" target="_blank" rel="noopener">github.com/Ashwask/whos-answerable</a>.</p>
+ <p class="note">Third-party data keeps its own licence:</p><table class="kv fresh">${L.map(l=>`<tr><td>${esc(l[0])}</td><td><a href="${l[2]}" target="_blank" rel="noopener">${esc(l[1])}</a></td></tr>`).join("")}</table></div>`}
 function freshnessCard(){const F=VIEW.fresh; if(!F) return "";
- return `<div class="card"><p class="ct">How current is each dataset</p><p class="cs">Checked against the newest official release on 12 Dec 2026</p><table class="kv">${F.map(f=>`<tr><td>${esc(f.dataset)}</td><td><div class="note">Using: ${esc(f.used_as_of)}</div><div class="note">Newest: ${esc(f.latest_as_of)}</div></td><td><span class="v ${f.refreshed?"delivered":"early"}">${f.refreshed?"Refreshed":"Current"}</span></td></tr>`).join("")}</table></div>`}
+ return `<div class="card"><p class="ct">How current is each dataset</p><p class="cs">Checked against the newest official release on 12 Dec 2026</p><table class="kv fresh">${F.map(f=>`<tr><td>${esc(f.dataset)}<div><span class="v ${f.refreshed?"delivered":"early"}">${f.refreshed?"Refreshed":"Current"}</span></div></td><td><div class="note">Using: ${esc(f.used_as_of)}</div><div class="note">Newest: ${esc(f.latest_as_of)}</div></td></tr>`).join("")}</table></div>`}
 function sources(){
   const by={}; Object.entries(LINKS).forEach(([u,c])=>{let d;try{d=new URL(u).hostname.replace(/^www\./,"")}catch(e){d="other"}(by[d]=by[d]||[]).push([u,c]);});
   const cnt=Object.values(LINKS).reduce((a,c)=>(a[c==="200"?"ok":c==="403"?"blocked":c==="404"?"gone":"down"]++,a),{ok:0,blocked:0,gone:0,down:0});
@@ -1624,7 +1636,7 @@ function inState(st){
 
 /*NATIONAL*/
 // ---------- National pages: state > district > gram panchayat, loaded per file ----------
-const JC={}; const getJSON=p=>JC[p]||(JC[p]=fetch(p+(p.includes("?")?"":"?v=20261213b")).then(r=>{if(!r.ok)throw new Error(p+" "+r.status);return r.json()}));
+const JC={}; const getJSON=p=>JC[p]||(JC[p]=fetch(p+(p.includes("?")?"":"?v=20261213d")).then(r=>{if(!r.ok)throw new Error(p+" "+r.status);return r.json()}));
 let STAB=null; const VIEW={};
 async function preload(r,a,b,c){
   if(r==="sources"){VIEW.fresh=await getJSON("data/in/freshness.json").catch(()=>null);}
@@ -2008,7 +2020,7 @@ function stripSources(root){root.querySelectorAll("p.note, p.cs").forEach(p=>{if
 
 /*LOCATE*/
 // ---------- Ground-up search: pincode, street or landmark (OpenStreetMap), or my location -> exact ward or nearest panchayat ----------
-const V="?v=20261213b";
+const V="?v=20261213d";
 let CITYBB=null; const PTS={}, PINS={};
 function pip(x,y,d){let inside=false;d.split(/(?=M)/).forEach(sub=>{const p=sub.replace(/[MZ]/g,"").split("L").map(t=>t.split(",").map(Number)).filter(a=>a.length===2&&!isNaN(a[0]));for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))inside=!inside}});return inside}
 const abByName=n=>{const k=nkx(n||"");const s=INDIA.states.find(x=>nkx(x.n)===k||k.includes(nkx(x.n))||nkx(x.n).includes(k));return s&&s.ab};
@@ -2107,7 +2119,7 @@ const SET={GPX:v=>GPX=v,INDIA:v=>INDIA=v,KPPP:v=>KPPP=v,TRAIL:v=>TRAIL=v,KAGP:v=
 const AFTER={ULBFIN:()=>{const seen=new Set();ulbRows=ULBFIN.rows.filter(r=>r[2]&&!seen.has(r[0])&&seen.add(r[0]))},KAGP:()=>{GPI=Object.fromEntries(KAGP.gps.map(g=>[g[0],g]))}};
 const LOADED={}, ALLDS=["GPX","INDIA","KPPP","TRAIL", "KAGP", "WARDWORKS", "GPROAD", "CITY", "WARDOFF", "BUDGET", "CITYSHAPES", "STATEAFF", "ROADS", "KASHAPES", "ULBFIN"];
 const NEEDS={"":["INDIA"],t:["INDIA"],sources:["INDIA"],states:["INDIA"],find:["INDIA"],schemes:["INDIA"],mp:["INDIA"],c:["INDIA"],w:["INDIA"],india:["INDIA"],in:["INDIA"],d:["INDIA"],g:["INDIA"],ka:[],how:[],heads:[],state:[],seats:[],dcs:[],contractors:[],map:["ROADS"],karnataka:["KASHAPES"],district:["KAGP","ULBFIN","KASHAPES","KPPP"],gp:["KAGP","GPROAD","GPX"],ulbs:["ULBFIN"],declared:["STATEAFF","CITY"],rep:["STATEAFF","CITY"],mla:["STATEAFF","CITY"],city:["CITY","CITYSHAPES","WARDOFF","BUDGET"],promises:["BUDGET","CITY","WARDWORKS","TRAIL"]};
-function need(list){return Promise.all(list.filter(n=>!LOADED[n]).map(n=>LOADED[n]=fetch((DPATH[n]||DATA_BASE+n+".json")+"?v=20261213b").then(r=>r.json()).then(v=>{SET[n](v);AFTER[n]&&AFTER[n]()})))}
+function need(list){return Promise.all(list.filter(n=>!LOADED[n]).map(n=>LOADED[n]=fetch((DPATH[n]||DATA_BASE+n+".json")+"?v=20261213d").then(r=>r.json()).then(v=>{SET[n](v);AFTER[n]&&AFTER[n]()})))}
 let SEARCHIX=null;
 const GLOSS={"AE": "Assistant Engineer: the junior engineer on the ground for your ward", "AEE": "Assistant Executive Engineer: supervises ward engineers", "EE": "Executive Engineer: approves and signs off works for a division", "SE": "Superintending Engineer: oversees several divisions", "CE": "Chief Engineer: heads engineering for a city body or department", "DDO": "Drawing and Disbursing Officer: the officer who releases the payment", "ECV": "Estimated Contract Value: the government's own cost estimate before bidding", "MPLADS": "MP Local Area Development Scheme: Rs 5 crore a year each MP can recommend for local works", "MGNREGA": "Rural job guarantee: 100 days of paid work a year for rural households", "PMGSY": "Pradhan Mantri Gram Sadak Yojana: the national rural roads programme", "JJM": "Jal Jeevan Mission: the national scheme for tap water to every rural home", "SAGY": "Sansad Adarsh Gram Yojana: an MP adopts a village to develop it as a model", "ZP": "Zilla Panchayat: the elected district-level rural council", "GP": "Gram Panchayat: the elected village council", "PDO": "Panchayat Development Officer: the government officer who runs a gram panchayat", "EO": "Executive Officer: the officer who runs a taluk panchayat", "DC": "Deputy Commissioner: the district's top administrator (also called Collector or DM)", "CEO": "Chief Executive Officer", "GBA": "Greater Bengaluru Authority: the body over Bengaluru's five city corporations", "BWSSB": "Bengaluru Water Supply and Sewerage Board", "BSWML": "Bengaluru Solid Waste Management Ltd: runs garbage collection", "ULB": "Urban Local Body: a city or town council", "ACS": "Additional Chief Secretary: the senior-most officer of a state department", "PS": "Principal Secretary: a senior officer heading a state department", "RDPR": "Rural Development and Panchayat Raj department", "PWD": "Public Works Department: builds and maintains state roads and buildings", "KPPP": "Karnataka Public Procurement Portal: where state tenders are published", "RTGS": "Bank transfer record: proof the payment was actually made", "IAS": "Indian Administrative Service officer", "KAS": "Karnataka Administrative Service officer", "LGD": "Local Government Directory: the official code list for every village and district", "AC": "Assembly constituency: the area that elects one MLA", "PC": "Parliamentary constituency: the area that elects one MP", "MLA": "Member of the Legislative Assembly (state)", "MP": "Member of Parliament", "CM": "Chief Minister", "SWM": "Solid waste management"};
 const GLRE=new RegExp("\\b("+Object.keys(GLOSS).sort((a,b)=>b.length-a.length).join("|")+")\\b","g");
@@ -2153,7 +2165,7 @@ async function render(){
     case "gp": html=gpPage(a); key="find"; break;
     case "rep": html=repPage(a,location.hash.split("/")[3]); key="state"; break;
     case "ward": html=ward(a); key="find"; break;
-    case "sources": html=`<div id="srcpage">${DISCLAIMER}${sources()}<div class="card"><p class="ct">What is live, state by state</p><p class="cs"><b>${INDIA.states.filter(chainLive).length} of ${INDIA.states.length}</b> states and UTs have every link in the chain named from official records · ● complete · ◐ named but partial · ○ being collected</p>${coverageTable()}</div>${sourceRegister()}${freshnessCard()}</div>`; key="sources"; break;
+    case "sources": html=`<div id="srcpage">${DISCLAIMER}${sources()}<div class="card"><p class="ct">What is live, state by state</p><p class="cs"><b>${INDIA.states.filter(chainLive).length} of ${INDIA.states.length}</b> states and UTs have every link in the chain named from official records · ● complete · ◐ named but partial · ○ being collected</p>${coverageTable()}</div>${sourceRegister()}${freshnessCard()}${licenceCard()}</div>`; key="sources"; break;
     case "state": html=state(a); key="state"; break;
     case "seats": html=seats(); key="state"; break;
     case "dcs": html=dcs(); key="state"; break;
