@@ -1613,6 +1613,7 @@ function inState(st){
   ${docsCard(s.n)}
   ${neCard(s)}
   ${stateCitiesCard(s)}
+  ${scmStateCard(s)}
   ${highwaysCard(s)}
   ${ulbStateCard(s)}
   ${stateDistricts(s)}
@@ -1637,6 +1638,7 @@ async function preload(r,a,b,c){
     VIEW.rep=ab?await getJSON(`data/in/reports/${ab}.json`).catch(()=>null):null;
     VIEW.fis=ab?await getJSON(`data/in/fiscal/${ab}.json`).catch(()=>null):null;
     VIEW.ne=ab?await getJSON(`data/in/ne/${ab}.json`).catch(()=>null):null;
+    VIEW.scm=VIEW.scm||await getJSON("data/in/scm.json").catch(()=>null);
     VIEW.asc=ab==="AS"?await getJSON("data/in/contracts/AS.json").catch(()=>null):null;}
   if(r==="c"||r==="w"){VIEW.wards=await getJSON(`data/city/${a}/wards.json`).catch(()=>null);VIEW.shapes=await getJSON(`data/city/${a}/shapes.json`).catch(()=>null);VIEW.city=await getJSON(`data/city/${a}/city.json`).catch(()=>null);VIEW.zones=await getJSON(`data/city/${a}/zones.json`).catch(()=>null);
     const st=VIEW.wards&&VIEW.wards.meta.st_abbr; if(st){VIEW.el=await getJSON(`data/in/elected/${st}.json`).catch(()=>null);VIEW.elab=st;VIEW.mpi=await getJSON("data/in/mp/index.json").catch(()=>null);VIEW.ulb=await getJSON(`data/in/ulb/${st}.json`).catch(()=>null);}}
@@ -1835,6 +1837,8 @@ function wardPageN(sl,id){const W=VIEW.wards; const w=W&&W.wards.find(x=>String(
   ${w.ward_data?`<div class="card"><p class="ct">Ward figures</p><p class="cs">Official, historical</p><pre class="note" style="white-space:pre-wrap">${esc(JSON.stringify(w.ward_data).slice(0,600))}</pre></div>`:""}
   <p class="note">Ward works, bills and budgets for ${esc(M.city)} are being collected from the corporation's published records. Sources: ${(M.sources||[]).map(s=>esc(s.attribution||s.layer||"")).filter(Boolean).join(" · ")}.</p>`;
 }
+function scmStateCard(s){const L=VIEW.scm&&VIEW.scm.by[s.ab]; if(!L||!L.length) return "";
+  return `<div class="card"><p class="ct">Smart Cities in ${esc(s.n)}: ${L.length}</p><p class="cs">Projects completed vs ongoing, and central funds used · official totals as of ${esc(VIEW.scm.as_of)}</p><table class="kv fit">${L.map(c=>`<tr><td>${c[7]?`<a href="#/t/${s.ab}/${c[7]}">${esc(c[0])}</a>`:esc(c[0])}<div class="note">${fmtN(c[3]||0)} of ${fmtN(c[1]||0)} projects completed · ₹${fmtN(Math.round(c[2]||0))} cr${c[5]?` · central funds used ${Math.round((c[6]||0)/c[5]*100)}%`:""}</div>${c[9].length?`<details class="past"><summary>${c[8]} projects</summary><table class="kv">${c[9].map(p=>`<tr><td>${esc(p[0])}</td><td>${esc(p[2])}${p[3]?`<div class="note">${esc(p[3])}</div>`:""}</td><td class="num">${p[1]!=null?"₹"+p[1]+" cr":""}</td></tr>`).join("")}</table></details>`:""}</td><td class="num">${c[1]?Math.round((c[3]||0)/c[1]*100)+"%":""}</td></tr>`).join("")}</table></div>`;}
 function stateCitiesCard(s){const L=(VIEW.cidx||[]).filter(c=>c[2]===s.ab); if(!L.length) return "";
   return `<div class="card"><p class="ct">Cities with ward pages: ${L.length}</p><p class="cs">Tap a city to find your ward</p><div class="chips">${L.sort((a,b)=>b[3]-a[3]).map(c=>`<a class="chip" href="${c[0]==="bengaluru"?"#/city":"#/c/"+c[0]}">${esc(c[1])} <small>${c[3]} wards</small></a>`).join("")}</div></div>`;}
 /*END CITYN*/
@@ -2087,6 +2091,9 @@ function townPage(ab,id){const T=VIEW.towns&&VIEW.towns[id]; const st=INDIA.stat
     ${T.pmay?`<tr><td>Houses for the urban poor (PMAY-U): completed of sanctioned<div class="note">${fmtN(T.pmay[1]||0)} construction started · central aid released ₹${T.pmay[3]??"NF"} cr · as of ${esc(T.pmay[4]||"")}</div>${T.pmay[0]?`<div class="mini"><i style="width:${Math.min(100,(T.pmay[2]||0)/T.pmay[0]*100).toFixed(0)}%"></i></div>`:""}</td><td class="num">${fmtN(T.pmay[2]||0)} / ${fmtN(T.pmay[0]||0)}</td></tr>`:""}
     ${T.amrut?`<tr><td>Water and sewerage projects (AMRUT)</td><td class="num">${T.amrut[0]} · ₹${fmtN(Math.round(T.amrut[1]||0))} cr</td></tr>`:""}
     ${!T.sbm&&!T.pmay&&!T.amrut?`<tr><td colspan="2" class="note">No scheme records matched to this council.</td></tr>`:""}</table></div></div>
+  ${T.scm?`<div class="card"><p class="ct">Smart City projects${T.scm.spv?" · "+esc(T.scm.spv):""}</p><p class="cs">Smart Cities Mission, official totals as of ${esc(T.scm.t[8]||"")}</p>
+   <div class="kpis">${[["Projects",fmtN(T.scm.t[0]||0),"₹"+fmtN(Math.round(T.scm.t[1]||0))+" cr"],["Completed",fmtN(T.scm.t[2]||0),"₹"+fmtN(Math.round(T.scm.t[3]||0))+" cr"],["Still ongoing",fmtN(T.scm.t[4]||0),"₹"+fmtN(Math.round(T.scm.t[5]||0))+" cr"],["Central funds used",T.scm.t[6]?Math.round((T.scm.t[7]||0)/T.scm.t[6]*100)+"%":"NF","₹"+fmtN(Math.round(T.scm.t[7]||0))+" of ₹"+fmtN(Math.round(T.scm.t[6]||0))+" cr claimed"]].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join("")}</div>
+   ${T.scm.p.length?`<details class="past"><summary>${T.scm.np} projects${T.scm.np>60?", largest 60 shown":""}</summary><table class="kv">${T.scm.p.map(p=>`<tr><td>${esc(p[0])}<div class="note">${esc(p[1])}${p[4]?" · "+esc(p[4]):""}${p[7]?" · as of "+esc(p[7]):""}</div></td><td>${esc(p[3])}${p[5]?`<div class="note">${esc(p[5])}</div>`:""}</td><td class="num">${p[2]!=null?"₹"+p[2]+" cr":""}</td></tr>`).join("")}</table></details>`:`<p class="note">A project-by-project list for this city is not published openly.</p>`}</div>`:""}
   ${T.fc15?`<div class="card"><p class="ct">Finance Commission grants released to this council</p><p class="cs">15th Finance Commission, from the state's release orders</p><table class="kv fit">${T.fc15.map(r=>`<tr><td>${esc(r[0])}<div class="note">${esc(r[5]||"")}${r[7]?" · released "+esc(r[7]):""}${r[8]?` · <a href="${esc(r[8])}" target="_blank" rel="noopener">order</a>${r[9]?", page "+esc(String(r[9])):""}`:""}${r[10]?"":" · scanned order: check the amount on the page"}</div><div class="note">${r[1]!=null?"Tied (water, sanitation) "+rs(r[1]):""}${r[2]!=null?" · untied "+rs(r[2]):""}${r[3]!=null?" · million-plus city grant "+rs(r[3]):""}</div></td><td class="num">${rs(r[4])}</td></tr>`).join("")}</table></div>`:""}
   ${T.amrut&&T.amrut[2].length?`<div class="card"><p class="ct">AMRUT projects here</p><p class="cs">Largest first, with status</p><table class="kv">${T.amrut[2].map(p=>`<tr><td>${esc(p[0])}<div class="note">${esc(p[3])} · ${esc(p[4])}</div></td><td>${esc(p[2])}</td><td class="num">${p[1]!=null?"₹"+p[1]+" cr":""}</td></tr>`).join("")}</table></div>`:""}`;}
 /*END TOWN*/
