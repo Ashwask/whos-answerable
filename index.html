@@ -704,9 +704,9 @@ function state(c){
     const counts=BANDS.map(b=>[b,list.filter(m=>bandOf(m[5])[0]===b[0]).length]);
     const max=Math.max(...counts.map(x=>x[1]),1);
     body=`<div class="grid2">
-      <div class="card" style="border-color:var(--red)"><div class="kicker">Hall of shame · lowest spent</div>
+      <div class="card" style="border-color:var(--red)"><div class="kicker">Least of MP fund spent</div>
         ${shame.map(m=>row("",mpName(m),m[2],`${m[5]}% spent · ${m[6]} of ${m[7]} works done`,`<span class="db-val" style="color:var(--red)">${m[5]}%</span>`)).join("")}</div>
-      <div class="card" style="border-color:var(--green)"><div class="kicker">Hall of fame · highest spent</div>
+      <div class="card" style="border-color:var(--green)"><div class="kicker">Most of MP fund spent</div>
         ${fame.map(m=>row("",mpName(m),m[2],`${m[5]}% spent · ${m[6]} of ${m[7]} works done`,`<span class="db-val">${m[5]}%</span>`)).join("")}</div>
     </div>
     <div class="grid2">
