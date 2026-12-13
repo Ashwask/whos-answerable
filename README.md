@@ -12,8 +12,12 @@ A public-beta civic transparency site for India. Type your street, village, town
 - **Every district:** collectors, ZP CEOs, MLAs; rural roads, tap water and toilets delivered; rural road contractors; facilities and hazards.
 - **2.27 lakh gram panchayats and 5.82 lakh villages:** the chain from panchayat to Chief Minister; Finance Commission money in the panchayat's books; roads by owning department; water.
 - **146 cities, ward by ward:** ward officer, corporator, MLA, MP. Bengaluru goes down to each bill and engineer.
+- **5,191 town and city councils:** income and spending by year; Swachh Bharat (Urban), PMAY-U housing and AMRUT water and sewerage progress; 15th Finance Commission grants released to each council where states publish them (905 towns in Tamil Nadu, Chhattisgarh, Uttar Pradesh and Uttarakhand).
+- **All 100 Smart Cities:** projects completed and ongoing, and central funds used. Project-by-project lists: 72 cities from the official mission data, and 26 more assembled from Smart City company reports, tenders, budget books, CAG audits and news. For Gandhinagar and Kalyan-Dombivali only the plan is public. Items from a city's Smart City plan are listed separately as plans, not works.
 - **Every MP:** how much of their MPLADS fund has actually been paid out, and to which named vendors.
 - **Search** by street, locality, village, panchayat, town, district or pincode, or use your location.
+
+Every source, how current each dataset is, and the licences are on the site's **Sources** page.
 
 ## Evidence
 
@@ -37,4 +41,8 @@ Then open http://localhost:8000.
 
 Code, design, text and compiled data: **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**, see `LICENSE`.
 
-Some third-party datasets keep their own licences (ODbL, GPL-3.0, CC BY, GODL). See `NOTICE.md` and the site's Sources page.
+Third-party datasets keep their own licences (ODbL, GPL-3.0, ODC-BY, CC BY, CC0, GODL-India). See `NOTICE.md` and the Licence card on the site's Sources page.
+
+## Privacy
+
+Phone numbers and personal email addresses are never published. Candidate affidavit figures are limited to those verified against the Election Commission's own affidavits.
