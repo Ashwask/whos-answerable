@@ -1,0 +1,1 @@
+while read u; do [ -z "$u" ] && continue; r=$(curl -s -m 25 -L -A "whos-answerable-civic/0.1 (transparency research)" -o /tmp/claude-501/cc.$$ -w "%{http_code} %{content_type} %{url_effective}" "$u"); t=$(grep -o -i '<title[^>]*>[^<]*' /tmp/claude-501/cc.$$ 2>/dev/null | head -1 | cut -c1-80); echo "$u | $r | $t"; sleep 1; done
