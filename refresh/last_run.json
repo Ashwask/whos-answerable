@@ -1,7 +1,7 @@
 {
- "started": "2026-12-14T06:37:00+00:00",
- "finished": "2026-12-14T06:51:20+00:00",
- "runtime_s": 859.6,
+ "started": "2026-12-14T08:16:37+00:00",
+ "finished": "2026-12-14T08:38:21+00:00",
+ "runtime_s": 1304.1,
  "freshness_update_error": null,
  "datasets": {
   "mplads": {
@@ -13,39 +13,39 @@
     "mps_old": 768,
     "mps_new": 768,
     "shards_written": 767,
-    "shards_changed": 464,
-    "vendor_payments": 125314,
+    "shards_changed": 462,
+    "vendor_payments": 125338,
     "unmatched_ls_rows": 0
    },
    "error": null,
-   "seconds": 858.8
+   "seconds": 912.7
   },
   "pmgsy_progress": {
-   "status": "skipped",
+   "status": "failed",
    "source": "https://www.data.gov.in/resource/physical-financial-progress-pradhan-mantri-gram-sadak-yojna-pmgsy-date",
    "old_as_of": null,
    "new_as_of": null,
    "counts": null,
-   "error": "DATA_GOV_IN_KEY not set",
-   "seconds": 0.1
+   "error": "unreachable from runner: api.data.gov.in: network: TimeoutError('timed out') after 5 tries",
+   "seconds": 407.0
   },
   "jjm_tap": {
-   "status": "skipped",
+   "status": "failed",
    "source": "https://www.data.gov.in/catalog/jal-jeevan-mission-jjm",
    "old_as_of": null,
    "new_as_of": null,
    "counts": null,
-   "error": "DATA_GOV_IN_KEY not set",
-   "seconds": 0.1
+   "error": "unreachable from runner: api.data.gov.in: network: TimeoutError('timed out') after 5 tries",
+   "seconds": 647.3
   },
   "mgnrega_watch": {
-   "status": "skipped",
+   "status": "failed",
    "source": "https://api.data.gov.in/resource/ee03643a-ee4c-48c2-ac30-9f2ff26ab722",
    "old_as_of": null,
    "new_as_of": null,
    "counts": null,
-   "error": "DATA_GOV_IN_KEY not set",
-   "seconds": 0.1
+   "error": "time cap reached: per-dataset time cap reached",
+   "seconds": 249.7
   },
   "vonter_bills": {
    "status": "unchanged",
@@ -57,7 +57,7 @@
     "upstream_newer_than_shard": false
    },
    "error": null,
-   "seconds": 0.5
+   "seconds": 0.3
   },
   "vonter_tenders": {
    "status": "unchanged",
@@ -69,7 +69,7 @@
     "upstream_newer_than_shard": false
    },
    "error": null,
-   "seconds": 0.4
+   "seconds": 0.3
   },
   "vonter_grievances": {
    "status": "unchanged",
