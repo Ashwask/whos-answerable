@@ -1,65 +1,51 @@
 {
- "started": "2026-12-14T05:53:19+00:00",
- "finished": "2026-12-14T06:15:58+00:00",
- "runtime_s": 1359.0,
+ "started": "2026-12-14T06:37:00+00:00",
+ "finished": "2026-12-14T06:51:20+00:00",
+ "runtime_s": 859.6,
  "freshness_update_error": null,
  "datasets": {
   "mplads": {
    "status": "updated",
    "source": "https://mplads.mospi.gov.in/digigov/dashboard.html",
-   "old_as_of": "2026-12-12",
+   "old_as_of": "2026-12-14",
    "new_as_of": "2026-12-14",
    "counts": {
     "mps_old": 768,
     "mps_new": 768,
     "shards_written": 767,
-    "shards_changed": 514,
-    "vendor_payments": 125296,
+    "shards_changed": 464,
+    "vendor_payments": 125314,
     "unmatched_ls_rows": 0
    },
    "error": null,
-   "seconds": 917.7
+   "seconds": 858.8
   },
   "pmgsy_progress": {
-   "status": "updated",
+   "status": "skipped",
    "source": "https://www.data.gov.in/resource/physical-financial-progress-pradhan-mantri-gram-sadak-yojna-pmgsy-date",
-   "old_as_of": "2026-12-12",
-   "new_as_of": "2026-12-14",
-   "counts": {
-    "districts_old": 714,
-    "districts_new": 714,
-    "source_rows": 2569,
-    "unmatched_source_districts": 7
-   },
-   "error": null,
-   "seconds": 7.9
+   "old_as_of": null,
+   "new_as_of": null,
+   "counts": null,
+   "error": "DATA_GOV_IN_KEY not set",
+   "seconds": 0.1
   },
   "jjm_tap": {
-   "status": "unchanged",
+   "status": "skipped",
    "source": "https://www.data.gov.in/catalog/jal-jeevan-mission-jjm",
-   "old_as_of": "2026-12-11",
-   "new_as_of": "2026-12-13",
-   "counts": {
-    "districts_old": 714,
-    "districts_new": 714,
-    "habitations": 1694752,
-    "source_rows": 1694752,
-    "unmatched_source_districts": 2
-   },
-   "error": null,
-   "seconds": 1343.1
+   "old_as_of": null,
+   "new_as_of": null,
+   "counts": null,
+   "error": "DATA_GOV_IN_KEY not set",
+   "seconds": 0.1
   },
   "mgnrega_watch": {
-   "status": "unchanged",
+   "status": "skipped",
    "source": "https://api.data.gov.in/resource/ee03643a-ee4c-48c2-ac30-9f2ff26ab722",
-   "old_as_of": "FY 2025-26 full year (March 2026), via bharatlas MGNREGA_Districts_2025_26.parquet (bharatlas fetched 2026-11-19)",
-   "new_as_of": "2026-12-13",
-   "counts": {
-    "newest_fin_year": "2026-2027",
-    "newest_month": "April"
-   },
-   "error": null,
-   "seconds": 8.0
+   "old_as_of": null,
+   "new_as_of": null,
+   "counts": null,
+   "error": "DATA_GOV_IN_KEY not set",
+   "seconds": 0.1
   },
   "vonter_bills": {
    "status": "unchanged",
@@ -71,7 +57,7 @@
     "upstream_newer_than_shard": false
    },
    "error": null,
-   "seconds": 0.3
+   "seconds": 0.5
   },
   "vonter_tenders": {
    "status": "unchanged",
@@ -83,7 +69,7 @@
     "upstream_newer_than_shard": false
    },
    "error": null,
-   "seconds": 0.2
+   "seconds": 0.4
   },
   "vonter_grievances": {
    "status": "unchanged",
@@ -107,16 +93,16 @@
     "upstream_newer_than_shard": false
    },
    "error": null,
-   "seconds": 0.2
+   "seconds": 0.3
   },
   "vonter_city_officials": {
    "status": "unchanged",
    "source": "https://github.com/Vonter/city-officials",
-   "old_as_of": "downloaded 2026-12-12 (after last commit)",
+   "old_as_of": "commit 4f4057c1bc (2026-12-08)",
    "new_as_of": "2026-12-08",
    "counts": {
     "latest_commit": "4f4057c1bc",
-    "upstream_newer_than_shard": true
+    "upstream_newer_than_shard": false
    },
    "error": null,
    "seconds": 0.3
@@ -131,7 +117,7 @@
     "upstream_newer_than_shard": false
    },
    "error": null,
-   "seconds": 0.2
+   "seconds": 0.3
   }
  }
 }
