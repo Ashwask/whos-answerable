@@ -30,7 +30,8 @@ jobs:
       - name: Refresh data (each dataset is validated; a failed one keeps last week's data)
         env:
           DATA_DIR: data
-          DATA_GOV_IN_KEY: ${{ secrets.DATA_GOV_IN_KEY }}
+          # data.gov.in does not answer GitHub's overseas servers, so rural roads, tap water
+          # and MGNREGA are refreshed by hand from India (see README); they are skipped here.
         run: python3 refresh/run.py
 
       - name: Stamp data version

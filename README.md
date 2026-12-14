@@ -21,7 +21,9 @@ Every source, how current each dataset is, and the licences are on the site's **
 
 ## Weekly refresh
 
-Every Monday at 07:00 IST a GitHub Action (`.github/workflows/weekly-refresh.yml`) re-fetches the datasets that change week to week: MP fund spending and vendor payments (MPLADS eSAKSHI), rural road progress (PMGSY) and tap water connections (Jal Jeevan Mission). It also checks whether the Bengaluru, MGNREGA and budget sources have newer releases, and records that on the Sources page.
+Every Monday at 07:00 IST a GitHub Action (`.github/workflows/weekly-refresh.yml`) re-fetches MP fund spending and vendor payments (MPLADS eSAKSHI) for every MP. It also checks whether the Bengaluru and budget sources have newer releases, and records that on the Sources page.
+
+Rural road progress (PMGSY), tap water connections (Jal Jeevan Mission) and MGNREGA come from data.gov.in, which does not answer GitHub's overseas servers. They are refreshed by hand from India with the same scripts: `DATA_GOV_IN_KEY=<key> python3 refresh/run.py`, then commit. The Sources page always shows their actual date.
 
 Each dataset is checked before it replaces the old one: it must parse, keep its structure, not lose more than 5 to 10% of its records, and contain no phone numbers or personal emails. A dataset that fails keeps last week's data. The site is published only if key pages then load without errors. Scripts are in `refresh/`, checks in `tools/`; the one-time collection scripts are in `pipeline/`.
 
