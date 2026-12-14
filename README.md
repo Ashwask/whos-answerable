@@ -19,6 +19,14 @@ A public-beta civic transparency site for India. Type your street, village, town
 
 Every source, how current each dataset is, and the licences are on the site's **Sources** page.
 
+## Weekly refresh
+
+Every Monday at 07:00 IST a GitHub Action (`.github/workflows/weekly-refresh.yml`) re-fetches the datasets that change week to week: MP fund spending and vendor payments (MPLADS eSAKSHI), rural road progress (PMGSY) and tap water connections (Jal Jeevan Mission). It also checks whether the Bengaluru, MGNREGA and budget sources have newer releases, and records that on the Sources page.
+
+Each dataset is checked before it replaces the old one: it must parse, keep its structure, not lose more than 5 to 10% of its records, and contain no phone numbers or personal emails. A dataset that fails keeps last week's data. The site is published only if key pages then load without errors. Scripts are in `refresh/`, checks in `tools/`; the one-time collection scripts are in `pipeline/`.
+
+Data that changes yearly or must be read by hand (audit reports, budgets, affidavits, ward maps, officers' postings) is updated manually.
+
 ## Evidence
 
 Every figure carries an evidence label: **Official record**, **Audit finding**, **Self-declared**, or **Reported** (news). Pending criminal cases are allegations, not findings, and never change a verdict or ranking. Junior staff are shown as assigned, with no verdict. Gaps are shown as **Not published**.

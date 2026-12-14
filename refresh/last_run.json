@@ -1,0 +1,137 @@
+{
+ "started": "2026-12-14T05:53:19+00:00",
+ "finished": "2026-12-14T06:15:58+00:00",
+ "runtime_s": 1359.0,
+ "freshness_update_error": null,
+ "datasets": {
+  "mplads": {
+   "status": "updated",
+   "source": "https://mplads.mospi.gov.in/digigov/dashboard.html",
+   "old_as_of": "2026-12-12",
+   "new_as_of": "2026-12-14",
+   "counts": {
+    "mps_old": 768,
+    "mps_new": 768,
+    "shards_written": 767,
+    "shards_changed": 514,
+    "vendor_payments": 125296,
+    "unmatched_ls_rows": 0
+   },
+   "error": null,
+   "seconds": 917.7
+  },
+  "pmgsy_progress": {
+   "status": "updated",
+   "source": "https://www.data.gov.in/resource/physical-financial-progress-pradhan-mantri-gram-sadak-yojna-pmgsy-date",
+   "old_as_of": "2026-12-12",
+   "new_as_of": "2026-12-14",
+   "counts": {
+    "districts_old": 714,
+    "districts_new": 714,
+    "source_rows": 2569,
+    "unmatched_source_districts": 7
+   },
+   "error": null,
+   "seconds": 7.9
+  },
+  "jjm_tap": {
+   "status": "unchanged",
+   "source": "https://www.data.gov.in/catalog/jal-jeevan-mission-jjm",
+   "old_as_of": "2026-12-11",
+   "new_as_of": "2026-12-13",
+   "counts": {
+    "districts_old": 714,
+    "districts_new": 714,
+    "habitations": 1694752,
+    "source_rows": 1694752,
+    "unmatched_source_districts": 2
+   },
+   "error": null,
+   "seconds": 1343.1
+  },
+  "mgnrega_watch": {
+   "status": "unchanged",
+   "source": "https://api.data.gov.in/resource/ee03643a-ee4c-48c2-ac30-9f2ff26ab722",
+   "old_as_of": "FY 2025-26 full year (March 2026), via bharatlas MGNREGA_Districts_2025_26.parquet (bharatlas fetched 2026-11-19)",
+   "new_as_of": "2026-12-13",
+   "counts": {
+    "newest_fin_year": "2026-2027",
+    "newest_month": "April"
+   },
+   "error": null,
+   "seconds": 8.0
+  },
+  "vonter_bills": {
+   "status": "unchanged",
+   "source": "https://github.com/Vonter/blr-municipal-accounts",
+   "old_as_of": "commit 14b88093d1 (2026-12-05); latest bill date 2026-12-11",
+   "new_as_of": "2026-12-05",
+   "counts": {
+    "latest_commit": "14b88093d1",
+    "upstream_newer_than_shard": false
+   },
+   "error": null,
+   "seconds": 0.3
+  },
+  "vonter_tenders": {
+   "status": "unchanged",
+   "source": "https://github.com/Vonter/blr-tenders-bids",
+   "old_as_of": "commit d405c52e84 (2026-12-05); latest tender published 2026-12-04",
+   "new_as_of": "2026-12-05",
+   "counts": {
+    "latest_commit": "d405c52e84",
+    "upstream_newer_than_shard": false
+   },
+   "error": null,
+   "seconds": 0.2
+  },
+  "vonter_grievances": {
+   "status": "unchanged",
+   "source": "https://github.com/Vonter/bbmp-citizen-grievances",
+   "old_as_of": "commit d5f684c452 (2026-12-07); latest grievance 2026-12-06",
+   "new_as_of": "2026-12-07",
+   "counts": {
+    "latest_commit": "d5f684c452",
+    "upstream_newer_than_shard": false
+   },
+   "error": null,
+   "seconds": 0.3
+  },
+  "vonter_ka_projects": {
+   "status": "unchanged",
+   "source": "https://github.com/Vonter/karnataka-projects-works",
+   "old_as_of": "commit 4203930f9b (2026-12-10); latest project last_updated 2026-12-09",
+   "new_as_of": "2026-12-10",
+   "counts": {
+    "latest_commit": "4203930f9b",
+    "upstream_newer_than_shard": false
+   },
+   "error": null,
+   "seconds": 0.2
+  },
+  "vonter_city_officials": {
+   "status": "unchanged",
+   "source": "https://github.com/Vonter/city-officials",
+   "old_as_of": "downloaded 2026-12-12 (after last commit)",
+   "new_as_of": "2026-12-08",
+   "counts": {
+    "latest_commit": "4f4057c1bc",
+    "upstream_newer_than_shard": true
+   },
+   "error": null,
+   "seconds": 0.3
+  },
+  "urbanmorph_city_budgets": {
+   "status": "unchanged",
+   "source": "https://github.com/urbanmorph/city",
+   "old_as_of": "commit 1b18de3896 (2026-05-17), FY 2026-27",
+   "new_as_of": "2026-05-17",
+   "counts": {
+    "latest_commit": "1b18de3896",
+    "upstream_newer_than_shard": false
+   },
+   "error": null,
+   "seconds": 0.2
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "mplads": ["in/mp/*.json", "in/mp/index.json", "in/india.json"],
+ "pmgsy_progress": ["in/delivery.json"],
+ "jjm_tap": ["in/delivery.json"],
+ "run.py (freshness card)": ["in/freshness.json"],
+ "mgnrega_watch": [],
+ "vonter_bills": [],
+ "vonter_tenders": [],
+ "vonter_grievances": [],
+ "vonter_ka_projects": [],
+ "vonter_city_officials": [],
+ "urbanmorph_city_budgets": []
+}
