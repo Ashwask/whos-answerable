@@ -10,6 +10,7 @@ The site's own code, design, text and compiled data are licensed under CC BY-NC 
 | Rural road contractors (India Data Portal, ISB) | ODC-BY |
 | The Schemes Register (github.com/urbanmorph/schemes) | CC BY 4.0 |
 | Panchayat, village and district layers (bharatlas.com) | CC0 or GODL-India, per layer |
+| Block LGD codes and names (github.com/yashveeeeeeer/india-geodata, derived from the Local Government Directory) | CC BY 4.0 |
 | Government datasets (data.gov.in and others) | GODL-India |
 | OpenCity datasets (data.opencity.in) | CC0 |
 

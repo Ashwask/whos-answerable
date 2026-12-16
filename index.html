@@ -1136,6 +1136,7 @@ function licenceCard(){const L=[
  ["Rural road contractors (India Data Portal, ISB)","ODC-BY","https://opendatacommons.org/licenses/by/"],
  ["The Schemes Register (urbanmorph/schemes)","CC BY 4.0","https://creativecommons.org/licenses/by/4.0/"],
  ["Panchayat, village and district layers (bharatlas)","CC0 / GODL-India, per layer","https://bharatlas.com/layers"],
+ ["Block LGD codes (india-geodata, from the Local Government Directory)","CC BY 4.0","https://github.com/yashveeeeeeer/india-geodata"],
  ["Government datasets (data.gov.in and others)","GODL-India","https://www.data.gov.in/Godl"],
  ["OpenCity datasets","CC0","https://creativecommons.org/publicdomain/zero/1.0/"]];
  return `<div class="card"><p class="ct">Licence</p><p class="cs">Open source: free to share and adapt, not for commercial use, with credit</p>
@@ -1677,7 +1678,8 @@ function stateDistricts(s){const I=VIEW.idx; if(!I) return `<div class="card"><p
   return `<div class="grid2"><div class="card"><p class="ct">${ds.filter(d=>!d.other).length} districts, ${fmtN(ds.reduce((a,d)=>a+d.gp,0))} gram panchayats</p><p class="cs">Tap a district to see every panchayat</p><div class="chips">${ds.filter(d=>!d.other).map(d=>`<a class="chip" href="#/d/${I.ab}/${d.dt}">${esc(d.n)} <small>${fmtN(d.gp)}</small></a>`).join("")}</div>${ds.some(d=>d.other)?`<p class="note">Border panchayats drawn in this state but listed by LGD under another state: ${ds.filter(d=>d.other).map(d=>`<a href="#/d/${I.ab}/${d.dt}">${esc(d.n)} (${esc(d.other)}, ${d.gp})</a>`).join(", ")}.</p>`:""}</div>
   <div class="card"><p class="ct">Rural jobs spend by district</p><p class="cs">MGNREGA, full year 2025-26, ₹ crore</p>${mgr.length?hbar(mgr.slice(0,25),{fmt:v=>"₹"+fmtN(Math.round(v))+" cr",lw:170,W:560,bh:12,gap:6,tip:r=>`${r[0]}: ₹${r[1].toFixed(1)} cr`}):"<p class='note'>Not available.</p>"}${mgr.length>25?`<p class="note">Top 25 of ${mgr.length}.</p>`:""}</div></div>`;
 }
-function distN(ab,dt){
+function distN(ab,dt,blk){
+  blk=blk?nkx(decodeURIComponent(blk)):"";
   if(ab==="KA"){location.replace("#/karnataka");return ""}
   const I=VIEW.idx, D=VIEW.dist, d=I.dists.find(x=>String(x.dt)===String(dt)); if(!D||!d) return indiaHome();
   if(ab==="KA"){const k=VIEW.idx&&KA&&KA.find(x=>nkx(x.n)===nkx(d.n)); if(k) {location.replace("#/district/"+encodeURIComponent(k.n)); return ""}}
@@ -1696,7 +1698,7 @@ function distN(ab,dt){
   ${cagCard(d.n,d.n)}
   ${ulbStateCard(null,d.n)}
   ${ab==="AS"?assamContractsCard(d.n):""}
-  <div class="card"><p class="ct">Every gram panchayat, by block</p><p class="cs">${d.sagy?d.sagy+" adopted by MPs under SAGY (★)":""}</p>${blocks.map(b=>{const gs=D.gps.filter(g=>(g[3]||"Block not recorded")===b).sort((x,y)=>x[1]<y[1]?-1:1);return `<details class="past"><summary>${esc(b)} (${gs.length})</summary><div class="chips">${gs.map(g=>`<a class="chip" href="#/g/${ab}/${dt}/${g[0]}">${esc(g[1])}${g[13]?" ★":""}</a>`).join("")}</div></details>`}).join("")}</div>
+  <div class="card"><p class="ct">Every gram panchayat, by block</p><p class="cs">${d.sagy?d.sagy+" adopted by MPs under SAGY (★)":""}</p>${blocks.map(b=>{const gs=D.gps.filter(g=>(g[3]||"Block not recorded")===b).sort((x,y)=>x[1]<y[1]?-1:1);return `<details class="past"${blk&&nkx(b)===blk?" open":""}><summary>${esc(b)} (${gs.length})</summary><div class="chips">${gs.map(g=>`<a class="chip" href="#/g/${ab}/${dt}/${g[0]}">${esc(g[1])}${g[13]?" ★":""}</a>`).join("")}</div></details>`}).join("")}</div>
   ${acs.length?`<div class="card"><p class="ct">MLAs for this district</p><p class="cs">Assembly constituencies by panchayat location · ECI results</p><div class="chips">${acs.map(x=>{const [n,id]=x.split("|");const m=elMla(id);return `<span class="chip">${esc(n)} <small>${esc(id)}</small>${m?` · <b>${esc(tcase(m[0]))}</b> <small>${esc(m[1])}</small>`:""}</span>`}).join("")}</div></div>`:""}
   <p class="note">Sources: LGD gram panchayats, PMGSY GeoSadak roads, Jal Jeevan Mission, SAGY list and MGNREGA (Ministry of Rural Development), via bharatlas.</p>`;
 }
@@ -1727,6 +1729,28 @@ function gpN(ab,dt,lgd){
 }
 const SHARDS={};
 async function searchShard(t){const k=(t.toLowerCase().split(/[\s,]+/)[0]||"").replace(/[^a-z]/g,"").slice(0,2); if(k.length<2) return []; return SHARDS[k]||(SHARDS[k]=getJSON(`data/search/${k}.json`).catch(()=>[]));}
+// ---------- LGD deep links: #/lgd/<code> or #/lgd/<s|d|b|g>/<code> (state, district, block, gram panchayat) ----------
+const LGDKIND={s:"state",d:"district",b:"block",g:"gram panchayat"};
+async function lgdGo(a,b){
+  const kind=/^[sdbg]$/.test(a||"")?a:null, code=String(kind?b:a||"").replace(/\D/g,"");
+  if(!code) return lgdPage("No LGD code was given.",[]);
+  STAB=STAB||await getJSON("data/gp/states.json").catch(()=>({}));
+  const dIdx=()=>getJSON("data/gp/lgd/d.json").catch(()=>({}));
+  const tryS=async()=>{const st=STAB[code]; if(!st) return null; const n=INDIA?((INDIA.states.find(x=>String(x.st)===code)||{}).n||st):st; return [code==="29"?"#/karnataka":"#/in/"+code,`State: ${n}`]};
+  const tryD=async()=>{const r=(await dIdx())[code]; if(!r) return null; const [ab,n]=r; return [ab==="KA"?"#/district/"+encodeURIComponent(n):`#/d/${ab}/${code}`,`District: ${n} (${ab})`]};
+  const tryB=async()=>{const B=await getJSON(`data/gp/lgd/b/${Math.floor(+code/1000)}.json`).catch(()=>({})); const r=B[code]; if(!r) return null; const [ab,dt,n]=r; const dn=((await dIdx())[String(dt)]||[])[1]||""; return [ab==="KA"?(dn?"#/district/"+encodeURIComponent(dn):"#/karnataka"):`#/d/${ab}/${dt}/${encodeURIComponent(n)}`,`Block: ${n}, ${dn||"district "+dt} (${ab})`]};
+  const tryG=async()=>{const G=await getJSON(`data/gp/lgd/g/${code.padStart(6,"0").slice(0,3)}.json`).catch(()=>({})); for(const [k,codes] of Object.entries(G)) if(codes.includes(+code)){const [ab,dt]=k.split("/"); return [ab==="KA"?"#/gp/"+code:`#/g/${ab}/${dt}/${code}`,`Gram panchayat ${code} (${ab})`]} return null};
+  const T={s:tryS,d:tryD,b:tryB,g:tryG}; let tries;
+  if(kind) tries=[T[kind]]; else {const v=+code; tries=[]; if(v<100) tries.push(tryS); if(v<10000) tries.push(tryD,tryB); if(v>=10000) tries.push(tryG);}
+  const found=(await Promise.all(tries.map(f=>f()))).filter(Boolean);
+  if(found.length===1){location.replace(found[0][0]); return ""}
+  if(found.length>1) return lgdPage(`LGD code ${code} is used for more than one kind of place. Which one did you mean?`,found);
+  return lgdPage(`LGD code ${code} is not in this site's data${kind?" as a "+LGDKIND[kind]:""}. States without a panchayat layer (Nagaland, Mizoram, Meghalaya, Himachal Pradesh, Sikkim, Manipur, Arunachal Pradesh, Jammu and Kashmir, Ladakh, Delhi and Chandigarh) and town areas are not covered by LGD links yet.`,[]);
+}
+function lgdPage(msg,opts){return topbar("#/find","My street")+`<h1>Local Government Directory code</h1><p class="sub">${esc(msg)}</p>
+  ${opts.length?`<div class="card"><div class="chips">${opts.map(([h,l])=>`<a class="chip" href="${h}">${esc(l)}</a>`).join("")}</div></div>`:""}
+  <div class="card"><p class="ct">Link to this site by LGD code</p><p class="cs">Other sites can link here with <code>#/lgd/s/&lt;state&gt;</code>, <code>#/lgd/d/&lt;district&gt;</code>, <code>#/lgd/b/&lt;block&gt;</code> or <code>#/lgd/g/&lt;gram panchayat&gt;</code>, using codes from the Government of India's Local Government Directory (lgdirectory.gov.in). <code>#/lgd/&lt;code&gt;</code> without a type works when the code is unambiguous.</p>
+  <div class="btns"><a class="btn ghost" href="#/find">Search a place instead</a></div></div>`}
 /*END NATIONAL*/
 
 /*ELECTED*/
@@ -2124,7 +2148,7 @@ let GPX=null;
 const SET={GPX:v=>GPX=v,INDIA:v=>INDIA=v,KPPP:v=>KPPP=v,TRAIL:v=>TRAIL=v,KAGP:v=>KAGP=v,WARDWORKS:v=>WARDWORKS=v,GPROAD:v=>GPROAD=v,CITY:v=>CITY=v,WARDOFF:v=>WARDOFF=v,BUDGET:v=>BUDGET=v,CITYSHAPES:v=>CITYSHAPES=v,STATEAFF:v=>STATEAFF=v,ROADS:v=>ROADS=v,KASHAPES:v=>KASHAPES=v,ULBFIN:v=>ULBFIN=v};
 const AFTER={ULBFIN:()=>{const seen=new Set();ulbRows=ULBFIN.rows.filter(r=>r[2]&&!seen.has(r[0])&&seen.add(r[0]))},KAGP:()=>{GPI=Object.fromEntries(KAGP.gps.map(g=>[g[0],g]))}};
 const LOADED={}, ALLDS=["GPX","INDIA","KPPP","TRAIL", "KAGP", "WARDWORKS", "GPROAD", "CITY", "WARDOFF", "BUDGET", "CITYSHAPES", "STATEAFF", "ROADS", "KASHAPES", "ULBFIN"];
-const NEEDS={"":["INDIA"],t:["INDIA"],sources:["INDIA"],states:["INDIA"],find:["INDIA"],schemes:["INDIA"],mp:["INDIA"],c:["INDIA"],w:["INDIA"],india:["INDIA"],in:["INDIA"],d:["INDIA"],g:["INDIA"],ka:[],how:[],heads:[],state:[],seats:[],dcs:[],contractors:[],map:["ROADS"],karnataka:["KASHAPES"],district:["KAGP","ULBFIN","KASHAPES","KPPP"],gp:["KAGP","GPROAD","GPX"],ulbs:["ULBFIN"],declared:["STATEAFF","CITY"],rep:["STATEAFF","CITY"],mla:["STATEAFF","CITY"],city:["CITY","CITYSHAPES","WARDOFF","BUDGET"],promises:["BUDGET","CITY","WARDWORKS","TRAIL"]};
+const NEEDS={"":["INDIA"],lgd:["INDIA"],t:["INDIA"],sources:["INDIA"],states:["INDIA"],find:["INDIA"],schemes:["INDIA"],mp:["INDIA"],c:["INDIA"],w:["INDIA"],india:["INDIA"],in:["INDIA"],d:["INDIA"],g:["INDIA"],ka:[],how:[],heads:[],state:[],seats:[],dcs:[],contractors:[],map:["ROADS"],karnataka:["KASHAPES"],district:["KAGP","ULBFIN","KASHAPES","KPPP"],gp:["KAGP","GPROAD","GPX"],ulbs:["ULBFIN"],declared:["STATEAFF","CITY"],rep:["STATEAFF","CITY"],mla:["STATEAFF","CITY"],city:["CITY","CITYSHAPES","WARDOFF","BUDGET"],promises:["BUDGET","CITY","WARDWORKS","TRAIL"]};
 function need(list){return Promise.all(list.filter(n=>!LOADED[n]).map(n=>LOADED[n]=fetch((DPATH[n]||DATA_BASE+n+".json")+"?v=20261214a").then(r=>r.json()).then(v=>{SET[n](v);AFTER[n]&&AFTER[n]()})))}
 let SEARCHIX=null;
 const GLOSS={"AE": "Assistant Engineer: the junior engineer on the ground for your ward", "AEE": "Assistant Executive Engineer: supervises ward engineers", "EE": "Executive Engineer: approves and signs off works for a division", "SE": "Superintending Engineer: oversees several divisions", "CE": "Chief Engineer: heads engineering for a city body or department", "DDO": "Drawing and Disbursing Officer: the officer who releases the payment", "ECV": "Estimated Contract Value: the government's own cost estimate before bidding", "MPLADS": "MP Local Area Development Scheme: Rs 5 crore a year each MP can recommend for local works", "MGNREGA": "Rural job guarantee: 100 days of paid work a year for rural households", "PMGSY": "Pradhan Mantri Gram Sadak Yojana: the national rural roads programme", "JJM": "Jal Jeevan Mission: the national scheme for tap water to every rural home", "SAGY": "Sansad Adarsh Gram Yojana: an MP adopts a village to develop it as a model", "ZP": "Zilla Panchayat: the elected district-level rural council", "GP": "Gram Panchayat: the elected village council", "PDO": "Panchayat Development Officer: the government officer who runs a gram panchayat", "EO": "Executive Officer: the officer who runs a taluk panchayat", "DC": "Deputy Commissioner: the district's top administrator (also called Collector or DM)", "CEO": "Chief Executive Officer", "GBA": "Greater Bengaluru Authority: the body over Bengaluru's five city corporations", "BWSSB": "Bengaluru Water Supply and Sewerage Board", "BSWML": "Bengaluru Solid Waste Management Ltd: runs garbage collection", "ULB": "Urban Local Body: a city or town council", "ACS": "Additional Chief Secretary: the senior-most officer of a state department", "PS": "Principal Secretary: a senior officer heading a state department", "RDPR": "Rural Development and Panchayat Raj department", "PWD": "Public Works Department: builds and maintains state roads and buildings", "KPPP": "Karnataka Public Procurement Portal: where state tenders are published", "RTGS": "Bank transfer record: proof the payment was actually made", "IAS": "Indian Administrative Service officer", "KAS": "Karnataka Administrative Service officer", "LGD": "Local Government Directory: the official code list for every village and district", "AC": "Assembly constituency: the area that elects one MLA", "PC": "Parliamentary constituency: the area that elects one MP", "MLA": "Member of the Legislative Assembly (state)", "MP": "Member of Parliament", "CM": "Chief Minister", "SWM": "Solid waste management"};
@@ -2187,8 +2211,9 @@ async function render(){
     case "schemes": html=schemesPage(location.hash.split("/").slice(2).join("/")); key="india"; break;
     case "c": html=cityPage(a,location.hash.split("/")[3]); key="find"; break;
     case "w": html=wardPageN(a,location.hash.split("/")[3]); key="find"; break;
-    case "d": html=distN(a,location.hash.split("/")[3]); key="india"; break;
+    case "d": {const p=location.hash.split("/"); html=distN(a,p[3],p[4]);} key="india"; break;
     case "g": {const p=location.hash.split("/"); html=gpN(p[2],p[3],p[4]);} key="india"; break;
+    case "lgd": html=await lgdGo(a,location.hash.split("/")[3]); key="find"; break;
     default: html=indiaHome(); key="india";
   }
   $("#app").className=["state","seats","dcs","contractors","map","street","sources","city","ward","karnataka","district","mla","declared","rep","heads","promises","ulbs","gp","india","in","d","g","mp","c","w","schemes","states","find","t",""].includes(r||"")?"wrap wide":"wrap";

@@ -33,6 +33,20 @@ Data that changes yearly or must be read by hand (audit reports, budgets, affida
 
 Every figure carries an evidence label: **Official record**, **Audit finding**, **Self-declared**, or **Reported** (news). Pending criminal cases are allegations, not findings, and never change a verdict or ranking. Junior staff are shown as assigned, with no verdict. Gaps are shown as **Not published**.
 
+## Link here by LGD code
+
+Any site that knows a place's code in the Government of India's Local Government Directory (lgdirectory.gov.in) can link straight to the people answerable for it:
+
+| Link | Opens |
+|---|---|
+| `#/lgd/s/<state code>` | the state page |
+| `#/lgd/d/<district code>` | the district page |
+| `#/lgd/b/<block code>` | the district page with that block's panchayats opened |
+| `#/lgd/g/<gram panchayat code>` | the gram panchayat page |
+| `#/lgd/<code>` | any of the above, when the code is used for only one kind of place; otherwise a choice is shown |
+
+Example: https://ashwask.github.io/whos-answerable/#/lgd/d/524 opens Bagalkote district, Karnataka. Codes not in the site's data (states without a panchayat layer, town areas) show a search page instead. The lookup files live in `data/gp/lgd/` and are rebuilt with `tools/build_lgd_index.py`.
+
 ## Report an error
 
 Open an issue: https://github.com/Ashwask/whos-answerable/issues/new
