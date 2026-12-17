@@ -333,6 +333,11 @@ def refresh(stage, get_rows=None, as_of=None):
         stage.write(rel, rec)
     stage.write("in/mp/index.json", C.ordered_like(old_idx, index), ea_idx)
     india, _, ea_in = C.read_shard("in/india.json")
+    # national headline for the home page tiles, so they never go stale between refreshes
+    ls = [o for o in out if o["house"] == "LS"]
+    a = sum(o["allocated"] or 0 for o in ls)
+    india.setdefault("meta", {})["mp"] = {"pct": round(100 * sum(o["spent"] or 0 for o in ls) / a, 1) if a else None,
+                                          "payments": sum(r.get("n_payments") or 0 for r in files.values()), "as_of": as_of}
     stage.write("in/india.json", india_fields(india, out, index), ea_in)
     return {"old_as_of": old_as_of, "new_as_of": as_of, "changed": changed > 0,
             "counts": {"mps_old": old_n, "mps_new": new_n, "shards_written": len(files), "shards_changed": changed,

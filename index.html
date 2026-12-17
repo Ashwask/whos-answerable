@@ -310,6 +310,11 @@ nav.bottom a{flex:1 1 0;min-width:0;font-size:12px}nav.bottom a b{display:block}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .schemebar{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink);margin:18px 0}.schemebar b{font-size:24px;color:var(--s1)}.schemebar span{flex:1;color:var(--muted)}.schemebar strong{color:var(--ink);margin-right:6px}.schemebar i{font-style:normal;color:var(--s1);font-size:20px}.schemebar:hover{border-color:var(--s1)}
 table.kv.fit{table-layout:fixed;width:100%}table.kv.fresh{table-layout:fixed;width:100%}table.kv.fresh td{vertical-align:top;white-space:normal;overflow-wrap:anywhere;padding:10px 8px}table.kv.fresh td:first-child{width:45%;color:var(--ink)}table.kv.fresh td:first-child .v{margin-top:6px;display:inline-block}table.kv.fit td:first-child,table.kv.wrap td:first-child{white-space:normal;width:auto;overflow-wrap:anywhere}table.kv.wrap td{vertical-align:top}table.kv.wrap td.num{white-space:nowrap}table.kv.fit td:last-child{width:120px;text-align:right;white-space:normal;overflow-wrap:anywhere}
+
+/* phones: let the search field shrink, let badges wrap, give tap targets room */
+@media (max-width:480px){.search input,.search.big input{min-width:0;font-size:16px;padding:13px 12px}.search .locbtn,.search.big .locbtn{padding:0 10px;font-size:14px;flex:0 0 auto}
+ .v{white-space:normal;text-align:left;line-height:1.25}.pl{flex-wrap:wrap}.pl .pr{white-space:normal}}
+@media (pointer:coarse){.chip,.tab,.secnav a{min-height:36px;display:inline-flex;align-items:center}}
 </style>
 </head>
 <body>
@@ -417,14 +422,17 @@ function wireSearch(){
     const hits=all.filter(x=>{if(!t) return true; const hay=(x[0]+" "+x[1]).toLowerCase(); return toks.every(k=>hay.includes(k))}).sort((a,b)=>rank(a)-rank(b)).slice(0,t?14:8);
     if(!t){s.innerHTML="";s.style.display="none";return} s.style.display="";
     const local=hits.map(x=>x[2]?`<a href="${safeUrl(x[2])}">${esc(x[0])}<small>${esc(x[1])}</small></a>`:`<a href="javascript:void 0" data-loc="${x[3]},${x[4]}" data-ab="${x[5]||""}" data-label="${esc(x[0])}">${esc(x[0])}<small>${esc(x[1])}</small></a>`).join("");
-    s.innerHTML=(/^\d{6}$/.test(t)?`<div id="pinres"><p class="note" style="margin:0">Looking up pincode ${t}…</p></div>`:"")+(local?`<p class="sh">Villages, panchayats, towns, wards and districts</p>`+local:"")+(t.length>=4&&!/^\d+$/.test(t)?`<p class="sh">Streets, localities and landmarks <span style="text-transform:none;letter-spacing:0">· © OpenStreetMap contributors</span></p><div id="osmres"><p class="note" style="margin:0">Searching the map…</p></div>`:"")||`<p class="note" style="margin:0">Type a street, locality, village or pincode.</p>`;
+    s.innerHTML=(/^\d{6}$/.test(t)?`<div id="pinres"><p class="note" style="margin:0">Looking up pincode ${t}…</p></div>`:"")+(local?`<p class="sh">Villages, panchayats, towns, wards and districts</p>`+local:"")+(t.length>=4&&!/^\d+$/.test(t)?`<p class="sh">Streets, localities and landmarks <span style="text-transform:none;letter-spacing:0">· © OpenStreetMap contributors</span></p><div id="osmres"><a href="javascript:void 0" id="osmgo">Search streets and landmarks on the map<small>Press Enter or tap here. Sends what you typed to OpenStreetMap's search service.</small></a></div>`:"")||`<p class="note" style="margin:0">Type a street, locality, village or pincode.</p>`;
     if(/^\d{6}$/.test(t)) pinLookup(t).then(p=>{const el=$("#pinres");if(!el)return;el.innerHTML=p?`<a href="javascript:void 0" data-loc="${p[0]},${p[1]}" data-ab="${p[4]||""}" data-label="pincode ${t} (${esc(p[2])})">Pincode ${t} · ${esc(p[2])}<small>${esc(p[3])} postal division${p[4]?" · "+esc((INDIA.states.find(x=>x.ab===p[4])||{}).n||p[4]):""}</small></a>`:`<p class="note" style="margin:0">Pincode ${t} not found in the India Post boundary data.</p>`});
-    if(t.length>=4&&!/^\d+$/.test(t)) osmSearch(q.value.trim(),v=>{const el=$("#osmres");if(!el||q.value.trim().toLowerCase()!==t)return;el.innerHTML=v.length?v.map(o=>{const a=o.address||{};const nm=o.name||o.display_name.split(",")[0];const sub=[a.suburb||a.neighbourhood||a.village||a.town,a.city||a.county||a.state_district,a.postcode,a.state].filter(Boolean).join(" · ");return `<a href="javascript:void 0" data-loc="${o.lat},${o.lon}" data-ab="${abByName(a.state)||""}" data-label="${esc(nm)}">${esc(nm)}<small>${esc(sub)}</small></a>`}).join(""):`<p class="note" style="margin:0">No street or place found. Try adding the area or city.</p>`});};
+};;
   if(!SEARCHIX) fetch(DATA_BASE+"search.json").then(r=>r.json()).then(v=>{SEARCHIX=[...(INDIA?INDIA.states.map(x=>[x.n,x.ut?"Union territory":"State",stateHref(x)]):[]),...SEARCH.map(x=>[x[0],x[1],"#/street/"+x[2]]),...v];draw()});
   q.addEventListener("input",()=>{draw(); const t=q.value.trim(); if(t.length>=2) searchShard(t).then(v=>{SHARDS.__cur=v.filter(x=>!x[2].startsWith("#/g/KA/")); if(q.value.trim()===t) draw()});
     const k3=(t.toLowerCase().split(/[\s,]+/)[0]||"").replace(/[^a-z]/g,"").slice(0,3); if(k3.length===3) (SHARDS["v"+k3]||(SHARDS["v"+k3]=getJSON(`data/search/v/${k3}.json`).catch(()=>[]))).then(v=>{SHARDS.__vil=v; if(q.value.trim()===t) draw()}); else SHARDS.__vil=[];});
+  const runOsm=()=>{const t=q.value.trim().toLowerCase(); const el=$("#osmres"); if(!el||t.length<4||/^\d+$/.test(t)) return; el.innerHTML=`<p class="note" style="margin:0">Searching the map…</p>`;
+    osmSearch(q.value.trim(),v=>{const el=$("#osmres");if(!el||q.value.trim().toLowerCase()!==t)return;el.innerHTML=v.length?v.map(o=>{const a=o.address||{};const nm=o.name||o.display_name.split(",")[0];const sub=[a.suburb||a.neighbourhood||a.village||a.town,a.city||a.county||a.state_district,a.postcode,a.state].filter(Boolean).join(" · ");return `<a href="javascript:void 0" data-loc="${Number(o.lat)},${Number(o.lon)}" data-ab="${abByName(a.state)||""}" data-label="${esc(nm)}">${esc(nm)}<small>${esc(sub)}</small></a>`}).join(""):`<p class="note" style="margin:0">No street or place found. Try adding the area or city.</p>`})};
+  s.addEventListener("click",e=>{if(e.target.closest("#osmgo")){e.preventDefault();runOsm();return}});
   s.addEventListener("click",e=>{const a=e.target.closest("a[data-loc]");if(!a)return;e.preventDefault();const [la,lo]=a.dataset.loc.split(",").map(Number);s.innerHTML=`<p class="note" style="margin:0">Finding who is answerable for ${esc(a.dataset.label)}…</p>`;locate(la,lo,a.dataset.ab||null,a.dataset.label)});
-  q.addEventListener("keydown",e=>{if(e.key==="Enter"){const a=s.querySelector("a");if(a){if(a.dataset.loc)a.click();else location.hash=a.getAttribute("href");}}});
+  q.addEventListener("keydown",e=>{if(e.key==="Enter"){const a=s.querySelector("a");if(a){if(a.id==="osmgo")runOsm();else if(a.dataset.loc)a.click();else location.hash=a.getAttribute("href");}}});
   draw();
 }
 
@@ -909,18 +917,27 @@ const CORE_SRC=[
  ["News and civic reports (Deccan Herald, The News Minute, Citizen Matters, others)","https://www.deccanherald.com","Context, incidents, their side","Reported tier only: shown, never used in rankings."]
 ];
 function licenceCard(){const L=[
- ["Bengaluru bills, tenders, grievances, Karnataka works (Vonter)","ODbL 1.0","https://opendatacommons.org/licenses/odbl/1-0/"],
+ ["Bengaluru bills, tenders and grievances (Vonter)","ODbL 1.0","https://opendatacommons.org/licenses/odbl/1-0/"],
  ["City ward officers and corporators (Vonter/city-officials)","GPL-3.0","https://www.gnu.org/licenses/gpl-3.0.html"],
  ["Map data © OpenStreetMap contributors","ODbL 1.0","https://www.openstreetmap.org/copyright"],
+ ["Assam public procurement (CivicDataLab)","ODbL 1.0","https://opendatacommons.org/licenses/odbl/1-0/"],
+ ["Ward boundaries, OpenCity: Chennai, Mysuru","ODbL 1.0","https://opendatacommons.org/licenses/odbl/1-0/"],
+ ["Ward boundaries, OpenCity: Bhubaneswar","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"],
+ ["Ward boundaries, DataMeet: Chandigarh, Coimbatore, Faridabad, Pimpri-Chinchwad, Vijayawada","CC BY-SA 2.5 India","https://creativecommons.org/licenses/by-sa/2.5/in/"],
+ ["Ward boundaries: Delhi (GSDL), Vadodara (DataMeet)","CC BY 4.0","https://creativecommons.org/licenses/by/4.0/"],
+ ["Ward boundaries: Patna, Surat (datta07/INDIAN-SHAPEFILES)","MIT","https://github.com/datta07/INDIAN-SHAPEFILES"],
+ ["Past ward election results (TCPD-CASI-ULB; no endorsement implied)","TCPD terms","https://github.com/tcpd/Urban_Local_Body"],
  ["Rural road contractors (India Data Portal, ISB)","ODC-BY","https://opendatacommons.org/licenses/by/"],
  ["The Schemes Register (urbanmorph/schemes)","CC BY 4.0","https://creativecommons.org/licenses/by/4.0/"],
+ ["State budget heads (PRS Legislative Research)","CC BY 4.0","https://creativecommons.org/licenses/by/4.0/"],
  ["Panchayat, village and district layers (bharatlas)","CC0 / GODL-India, per layer","https://bharatlas.com/layers"],
  ["Block LGD codes (india-geodata, from the Local Government Directory)","CC BY 4.0","https://github.com/yashveeeeeeer/india-geodata"],
  ["Government datasets (data.gov.in and others)","GODL-India","https://www.data.gov.in/Godl"],
- ["OpenCity datasets","CC0","https://creativecommons.org/publicdomain/zero/1.0/"]];
- return `<div class="card"><p class="ct">Licence</p><p class="cs">Open source: free to share and adapt, not for commercial use, with credit</p>
- <p style="margin:8px 0;font-size:14px">Code, design, text and compiled data on this site: <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)</a>. Source code: <a href="https://github.com/Ashwask/whos-answerable" target="_blank" rel="noopener">github.com/Ashwask/whos-answerable</a>.</p>
- <p class="note">Third-party data keeps its own licence:</p><table class="kv fresh">${L.map(l=>`<tr><td>${esc(l[0])}</td><td><a href="${safeUrl(l[2])}" target="_blank" rel="noopener">${esc(l[1])}</a></td></tr>`).join("")}</table></div>`}
+ ["Live warnings and air quality (mugilu.live: CPCB via OAQ, Open-Meteo, ERA5, NASA FIRMS, NDMA/IMD)","Per source, non-commercial","https://mugilu.live"]];
+ return `<div class="card"><p class="ct">Licence</p><p class="cs">Free to share and adapt with credit; the site itself is not for commercial use, share-alike data stays open on its own terms</p>
+ <p style="margin:8px 0;font-size:14px">Code, design, text, and data compiled from sources that allow it: <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)</a>. Source code: <a href="https://github.com/Ashwask/whos-answerable" target="_blank" rel="noopener">github.com/Ashwask/whos-answerable</a>.</p>
+ <p style="margin:8px 0;font-size:14px">Data built from ODbL, GPL-3.0 or CC BY-SA sources is <b>not</b> under CC BY-NC: it keeps its source's licence and can be reused on those terms, including commercially. <a href="https://github.com/Ashwask/whos-answerable/blob/main/DATA-LICENCES.md" target="_blank" rel="noopener">Every such file, field by field</a>.</p>
+ <p class="note">Sources and their licences:</p><table class="kv fresh">${L.map(l=>`<tr><td>${esc(l[0])}</td><td><a href="${safeUrl(l[2])}" target="_blank" rel="noopener">${esc(l[1])}</a></td></tr>`).join("")}</table></div>`}
 function freshnessCard(){const F=VIEW.fresh; if(!F) return "";
  return `<div class="card"><p class="ct">How current is each dataset</p><p class="cs">Checked against the newest official release${freshLatest()?" on "+freshLatest():""} · MP funds refresh automatically every Monday; the rest when a new release is read</p><table class="kv fresh">${F.map(f=>`<tr><td>${esc(f.dataset)}<div><span class="v ${f.refreshed?"delivered":"early"}">${f.refreshed?"Refreshed":"Current"}</span></div></td><td><div class="note">Using: ${esc(f.used_as_of)}</div><div class="note">Newest: ${esc(f.latest_as_of)}</div></td></tr>`).join("")}</table></div>`}
 function sources(){
@@ -994,8 +1011,8 @@ function ward(id){
   const svcRows=Object.entries(w.sv).sort((a,b)=>b[1]-a[1]);
   const LV=[["Completion documented","Completion papers","var(--o1)"],["Partly documented","Partly documented","var(--o2)"],["Final bill, no completion papers","Final bill, no papers","var(--o3)"],["In progress (running bills only)","Running bills only","var(--o4)"]];
   const cm=COMMS[w.c]||["NF","","hidden",""], c=w.cmp||{n:0,ae:[],hi:[],top:""};
-  const who=[["Ward engineers (AE/JE)",c.ae.length?c.ae.join(", "):"Not in records","as assigned to complaints, Aug to Dec 2026",c.ae.length?"record":"hidden"],
-   ["Health inspectors",c.hi.length?c.hi.join(", "):"Not in records","as assigned to complaints",c.hi.length?"record":"hidden"],
+  const who=[["Ward engineers (AE/JE)","Not published","no posting order is published; complaint records assign engineers case by case, so names are not shown","hidden"],
+   ["Health inspectors","Not published","no posting order is published; names are not shown","hidden"],
    ["Certifying office",w.ddo.join("; ")||"NF","named on the works bills","record"],
    [`${w.c} Corporation commissioner`,cm[0],cm[1],cm[2]],
    ["MLA",`<a href="#/mla/${w.acn}">${w.mla[0]}</a> (${w.mla[1]})`,`${w.ac}, ECI 2023 result`+(MLAAFF[w.acn]?` · declared ${MLAAFF[w.acn].pending_cases} pending case(s), ${MLAAFF[w.acn].convictions} conviction(s)`:""),"record"],
@@ -1189,7 +1206,7 @@ function chainChips(items,compact){
 function wardChain(w){
   const pc=pcOf(w.acn), mp=pc?MPOF[pc]:null, c=w.cmp||{ae:[],hi:[]}, cm=COMMS[w.c]||["NF"];
   const ee=(typeof engOf==="function")?engOf(w.id,"Executive Engineer"):null, se=(typeof engOf==="function")?engOf(w.id,"Superintending Engineer"):null;
-  return chainChips([["Ward engineer (AE)",esc(c.ae[0]||"Not published"),"",c.ae[0]?"":"hid"],["Executive Engineer",esc(ee?ee[0]:"Not published"),"",ee?"":"hid"],["Superintending Engineer",esc(se?se[0]:"Not published"),"",se?"":"hid"],["Health inspector",esc(c.hi[0]||"Not published"),"",c.hi[0]?"":"hid"],["Commissioner",esc(cm[0]),"",cm[2]==="hidden"?"hid":""],["GBA Chief Commissioner",BLRTOP.gba[0],"#/heads"],["ACS, Urban Development",BLRTOP.udd[0],"#/heads"],["Corporator","Vacant","","vac"],["MLA",esc(w.mla[0]),"#/mla/"+w.acn],["MP",mp?esc(mp[0]):"NF",pc==="Bangalore Central"?"#/person/pcmohan":""],["Minister, Bengaluru Development",BLRTOP.dev[0],"#/heads"],["CM",CMTAG[0],CMTAG[2]]]);
+  return chainChips([["Ward engineer (AE)","Not published","","hid"],["Executive Engineer",esc(ee?ee[0]:"Not published"),"",ee?"":"hid"],["Superintending Engineer",esc(se?se[0]:"Not published"),"",se?"":"hid"],["Health inspector","Not published","","hid"],["Commissioner",esc(cm[0]),"",cm[2]==="hidden"?"hid":""],["GBA Chief Commissioner",BLRTOP.gba[0],"#/heads"],["ACS, Urban Development",BLRTOP.udd[0],"#/heads"],["Corporator","Vacant","","vac"],["MLA",esc(w.mla[0]),"#/mla/"+w.acn],["MP",mp?esc(mp[0]):"NF",pc==="Bangalore Central"?"#/person/pcmohan":""],["Minister, Bengaluru Development",BLRTOP.dev[0],"#/heads"],["CM",CMTAG[0],CMTAG[2]]]);
 }
 /*END CHAIN*/
 /*TRAIL*/
@@ -1264,7 +1281,6 @@ function promises(c){
   <h1>${c[0].toUpperCase()+c.slice(1)} Corporation: what was promised, and is there a tender?</h1>
   <div class="kpis"><div class="kpi"><span>Budget 2026-27</span><b>₹${Math.round(B.total).toLocaleString("en-IN")} cr</b><small>incl. spillover ₹${Math.round(B.spill)} cr</small></div>
    <div class="kpi"><span>Promises</span><b>${B.projects.length}</b><small>in the budget speech</small></div>
-   <div class="kpi"><span>Possible tender found</span><b>${Math.round(matched/B.projects.length*100)}%</b><small>${matched} promises, since the speech</small></div>
    <div class="kpi"><span>With a ₹ amount</span><b>${B.projects.filter(p=>p[1]).length}</b><small>promises naming a sum</small></div></div>
   <div class="grid2"><div class="card"><p class="ct">Budget by function</p><p class="cs">₹ crore, 2026-27</p>${hbar(B.fns.map(f=>[f[1],f[2]]).sort((a,b)=>b[1]-a[1]),{fmt:v=>"₹"+Math.round(v).toLocaleString("en-IN"),lw:170,hl:0,tip:r=>`${r[0]}: ₹${r[1]} cr`})}</div>
    <div class="card"><p class="ct">Promises by function</p><p class="cs">Count</p>${hbar(Object.entries(fnTot).sort((a,b)=>b[1]-a[1]).slice(0,10),{fmt:v=>v,lw:170,tip:r=>`${r[0]}: ${r[1]} promises`})}</div></div>
@@ -1344,7 +1360,7 @@ function districtKpppCard(n){const rows=(KPPP&&KPPP.d[n])||[]; if(!rows.length) 
  const top=Object.values(firms).sort((a,b)=>b.v-a.v).slice(0,10);
  const deps={};rows.forEach(r=>deps[r[1]]=(deps[r[1]]||0)+r[5]);
  return `<div class="card"><p class="ct">Who won the biggest contracts here</p><p class="cs">${rows.length} largest awarded works since April 2025, ₹${rows.reduce((a,r)=>a+r[5],0).toLocaleString("en-IN",{maximumFractionDigits:0})} cr in winning bids · Karnataka Public Procurement Portal</p>
- <div class="grid2"><div><p class="note" style="margin:0 0 6px">Top contractors by value won</p>${hbar(top.map(f=>[f.n,f.v]),{fmt:v=>"₹"+v.toFixed(1)+" cr",lw:220,W:560,tip:x=>{const f=top.find(t=>t.n===x[0]);return `${f.n}${f.p&&f.p!==f.n?" (proprietor or signatory: "+f.p+")":""}: ${f.c} work${f.c>1?"s":""}, ₹${f.v.toFixed(1)} cr`}})}</div>
+ <div class="grid2"><div><p class="note" style="margin:0 0 6px">Top contractors by value won</p>${hbar(top.map(f=>[f.n,f.v]),{fmt:v=>"₹"+v.toFixed(1)+" cr",lw:220,W:560,tip:x=>{const f=top.find(t=>t.n===x[0]);return `${f.n}: ${f.c} work${f.c>1?"s":""}, ₹${f.v.toFixed(1)} cr`}})}</div>
  <div><p class="note" style="margin:0 0 6px">By department</p>${hbar(Object.entries(deps).sort((a,b)=>b[1]-a[1]).slice(0,8),{fmt:v=>"₹"+v.toFixed(0)+" cr",lw:220,W:560,tip:x=>`${x[0]}: ₹${x[1].toFixed(1)} cr`})}</div></div>
  <details class="past"><summary>All ${rows.length} works, largest first</summary><table class="kv">${rows.map(r=>`<tr><td>${esc(r[0])}<div class="note">${esc(r[1])} · ${esc(r[2])} · ${r[3]} · tender ${esc(r[9])}</div></td><td>${esc(r[6]||r[7])}${r[6]&&r[7]?`<div class="note">${esc(r[7])}</div>`:""}</td><td class="num">₹${r[5].toFixed(2)} cr<div class="note">estimate ₹${r[4].toFixed(2)} cr</div></td></tr>`).join("")}</table></details>
  <p class="note">Winning bid usually includes tax; the estimate's tax basis is not stated. District is where the tendering office sits. Official record.</p></div>`}
@@ -1572,7 +1588,7 @@ function mpPage(id){const M=VIEW.mp; if(!M) return indiaHome();
   <div class="grid2"><div class="card"><p class="ct">Who was paid</p><p class="cs">Vendors and contractors paid from this MP's fund, by value</p>${M.vendors.length?hbar(M.vendors.slice(0,15).map(v=>[tcase(v[0]),v[1]]),{fmt:cr,lw:220,W:560,tip:r=>{const v=M.vendors.find(x=>tcase(x[0])===r[0]);return `${r[0]}: ${cr(r[1])} in ${v?v[2]:"?"} payment${v&&v[2]>1?"s":""}`}}):"<p class='note'>No vendor payments recorded yet.</p>"}</div>
    <div class="card"><p class="ct">Who executed the works</p><p class="cs">Implementing agencies, by value paid</p>${M.agencies.length?hbar(M.agencies.map(a=>[a[0],a[1]]),{fmt:cr,lw:220,W:560,tip:r=>`${r[0]}: ${cr(r[1])}`}):"<p class='note'>None recorded.</p>"}</div></div>
   ${M.works.length?`<div class="card"><p class="ct">Biggest works paid for</p><p class="cs">Work, contractor and status, from eSAKSHI</p><table class="kv">${M.works.slice(0,30).map(w=>`<tr><td>${esc(w[1])}<div class="note">${esc(w[0])}${w[4]?" · last paid "+esc(w[4]):""}</div></td><td>${w[5].map(x=>esc(tcase(x))).join(", ")}</td><td class="num">${cr(w[2])}<div class="note">${esc(w[3]||"")}</div></td></tr>`).join("")}</table></div>`:""}
-  <p class="note">Source: MPLADS eSAKSHI public dashboard (Ministry of Statistics and Programme Implementation), 12 Dec 2026. Official record. "Paid out" is vendor payments divided by the amount allocated so far.</p>`;
+  <p class="note">Source: MPLADS eSAKSHI public dashboard (Ministry of Statistics and Programme Implementation), ${esc(dShort((String(M.source||"").match(/\d{4}-\d{2}-\d{2}/)||[""])[0])||"December 2026")}. Official record. "Paid out" is vendor payments divided by the amount allocated so far.</p>`;
 }
 function mpladsStateCard(s){const L=(VIEW.mpi||{})[EL()&&STAB?((VIEW.elab)||""):""]||[]; if(!L.length) return "";
   const ls=L.filter(x=>x[1]==="LS").map(x=>[x,pctS(x[5],x[4])]).sort((a,b)=>(b[1]??-1)-(a[1]??-1)), rs=L.filter(x=>x[1]!=="LS");
@@ -1661,16 +1677,18 @@ function stateCitiesCard(s){const L=(VIEW.cidx||[]).filter(c=>c[2]===s.ab); if(!
 /*END CITYN*/
 
 /*GROUND*/
+// India National Air Quality Index bands (CPCB)
+const aqiBand=q=>q<=50?"Good":q<=100?"Satisfactory":q<=200?"Moderate":q<=300?"Poor":q<=400?"Very poor":"Severe";
 // ---------- Ground: live NDMA/SACHET warnings (mugilu), facilities and hazards, scheme search ----------
 const ALERTC={};
 function alertsBox(lat,lon,id){if(lat==null||lon==null) return "";
   const k=lat.toFixed(3)+","+lon.toFixed(3);
   setTimeout(()=>{const el=document.getElementById(id); if(!el) return;
     const p=ALERTC[k]&&Date.now()-ALERTC[k].t<9e5?Promise.resolve(ALERTC[k].v):fetch(`https://mugilu.live/c/${k}.json`,AbortSignal.timeout?{signal:AbortSignal.timeout(8000)}:{}).then(r=>r.json()).then(v=>(ALERTC[k]={t:Date.now(),v},v));
-    p.then(v=>{const W=Array.isArray(v.warnings)?v.warnings:[], A=v.ambient||{}, worst=W.length?W[0].event:(A.level>0?({air:"Poor air quality",heat:"Heat stress",cold:"Cold",rain:"Heavy rain",wind:"Strong wind",fog:"Fog",dust:"Dust",smoke:"Smoke from fires",uv:"High UV"}[String(A.driver).toLowerCase()]||A.driver):null);
-      el.innerHTML=`<p class="ct">Right now: ${worst?esc(String(worst)):"no official warning"}</p><p class="cs">${W.length?W.length+" official warning"+(W.length>1?"s":"")+" (NDMA/IMD SACHET)":"Ambient risk "+esc(String(A.band||A.level||"low"))}${v.air&&Number.isFinite(Number(v.air.aqi))?" · AQI "+Math.round(Number(v.air.aqi))+(v.air.measured===false||v.air.source==="model"?" (modelled)":""):""}</p>
+    p.then(v=>{const W=Array.isArray(v.warnings)?v.warnings:[], A=v.ambient||{}, aq=v.air&&Number.isFinite(Number(v.air.aqi))?Math.round(Number(v.air.aqi)):null, worst=W.length?W[0].event:(A.level>0?({air:aq!=null?aqiBand(aq)+" air quality":"Air quality to watch",heat:"Heat stress",cold:"Cold",rain:"Heavy rain",wind:"Strong wind",fog:"Fog",dust:"Dust",smoke:"Smoke from fires",uv:"High UV"}[String(A.driver).toLowerCase()]||A.driver):null);
+      el.innerHTML=`<p class="ct">Right now: ${worst?esc(String(worst)):"no official warning"}</p><p class="cs">${W.length?W.length+" official warning"+(W.length>1?"s":"")+" (NDMA/IMD SACHET)":(A.level>0?"No official warning; conditions worth watching":"No official warning; conditions normal")}${aq!=null?" · AQI "+aq+" ("+aqiBand(aq)+" on India's national AQI scale)"+(v.air.measured===false||v.air.source==="model"?" (modelled)":""):""}</p>
       ${W.map(w=>`<div class="pl"><div><b>${esc(w.event||"")}</b><div class="note">${esc(w.headline||w.area||"")}${w.until?" · until "+esc(w.until):""}</div></div><span class="v ${/red|severe|extreme/i.test(w.severity||"")?"behind":"vacant"}">${esc(w.severity||"Warning")}</span></div>`).join("")}
-      <p class="note" style="margin:6px 0 0">Informational only, not for emergencies.</p>`}).catch(()=>{el.innerHTML=`<p class="note">Live warnings unavailable right now (mugilu.live).</p>`});},0);
+      <p class="note" style="margin:6px 0 0">Informational only, not for emergencies. Live data via <a href="https://mugilu.live" target="_blank" rel="noopener">mugilu.live</a>, from CPCB (via OAQ), Open-Meteo (CC BY 4.0), ERA5 (Copernicus C3S), NASA FIRMS and NDMA/IMD SACHET.</p>`}).catch(()=>{el.innerHTML=`<p class="note">Live warnings unavailable right now (mugilu.live).</p>`});},0);
   return `<div class="card" id="${id}"><p class="note">Checking official warnings for this place…</p></div>`;}
 const GLAB={health_total:"Health facilities",health_phc:"Primary health centres",health_chc:"Community health centres",health_hosp:"Hospitals",schools_total:"Schools",schools_govt:"Government schools",schools_no_drinking_water:"Schools without drinking water",schools_no_toilet:"Schools without a toilet",schools_no_power:"Schools without power",jjm_awc:"Anganwadis",amrit_sarovar:"Amrit Sarovar ponds",amrit_sarovars:"Amrit Sarovar ponds",rail_stations:"Rail stations",police_stations:"Police stations",protected_areas:"Protected areas",landslides_recorded:"Landslides on record",flood_events_1967_2020:"Floods 1967 to 2020",flood_events:"Floods 1967 to 2020"};
 function groundCard(x,title){if(!x) return "";
@@ -1827,7 +1845,9 @@ function srcDate(r){if(/^MP funds \(MPLADS\)/.test(r[1])) return freshOf(/MPLADS
 function sourceRegister(){const g=[...new Set(SRCREG.map(r=>r[0]))];
  return `<div class="card"><p class="ct">Every source behind this site</p><p class="cs">${SRCREG.length} datasets. Each figure on every page comes from one of these.</p>${g.map(k=>`<p class="lgl" style="margin:12px 0 4px">${k}</p><table class="kv">${SRCREG.filter(r=>r[0]===k).map(r=>`<tr><td>${esc(r[1])}<div class="note">${esc(r[2])}</div></td><td>${esc(r[3])}</td><td class="num">${esc(srcDate(r))}</td></tr>`).join("")}</table>`).join("")}</div>`;}
 const SRC_NOTE=/^\s*(Sources?\b|Source data|Works and agreements|Quoted from|Results from ECI|Official procurement|Contains data from|Collector: as printed|ZP CEO from|PDO, President|MLA and MP from|Constituencies are from|Officers shown as assigned, no verdicts\. MLA|Ward works, bills and budgets|Winning bid usually|Context, not a verdict|\(?Sources|.*via bharatlas|.*via mugilu)/i;
-function stripSources(root){root.querySelectorAll("p.note, p.cs").forEach(p=>{if(SRC_NOTE.test(p.textContent)&&!p.closest("#srcpage")) p.remove()})}
+// source lines move to the Sources page, but credits a licence requires, definitions and fairness caveats stay on the card
+const KEEP_NOTE=/Contains data from|licensed under|©|\bODbL\b|\bODC-BY\b|\bCC BY\b|\bGPL\b|no verdict|not a verdict|is vendor payments|keyword match|allegation|Informational only|status in \d{4}|not current/i;
+function stripSources(root){root.querySelectorAll("p.note, p.cs").forEach(p=>{if(SRC_NOTE.test(p.textContent)&&!KEEP_NOTE.test(p.textContent)&&!p.closest("#srcpage")) p.remove()})}
 /*END SRCREG*/
 
 /*LOCATE*/
@@ -1860,18 +1880,30 @@ async function pinLookup(pin){const s=PINS[pin.slice(0,3)]||(PINS[pin.slice(0,3)
 let osmT=null, osmCache={};
 function osmSearch(q,cb){clearTimeout(osmT);if(q.length<4) return cb([]);if(osmCache[q]) return cb(osmCache[q]);
   osmT=setTimeout(()=>fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=in&addressdetails=1&limit=6&accept-language=en&q=${encodeURIComponent(q)}`).then(r=>r.json()).then(v=>{osmCache[q]=v;cb(v)}).catch(()=>cb([])),650);}
+// which state or UT a point falls in, from the outlines already on the page (map x/y fitted to lon/lat)
+function stateAt(la,lo){if(typeof INDIA==="undefined"||!INDIA||!INDIA.states) return null; const X=18.35*lo-1239.507, Y=-19.7872*la+743.686;
+  for(const st of INDIA.states){ if(!st.d) continue; st._r=st._r||st.d.split("M").filter(Boolean).map(r=>r.replace(/Z$/,"").split("L").map(p=>p.split(",").map(Number)));
+    let inside=false; for(const ring of st._r){for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [xi,yi]=ring[i],[xj,yj]=ring[j]; if((yi>Y)!==(yj>Y)&&X<(xj-xi)*(Y-yi)/(yj-yi)+xi) inside=!inside}}
+    if(inside) return st.ab||null;}
+  return null}
 function myLocation(){if(!navigator.geolocation) return toast("Location is not available in this browser");
   toast("Finding you…");navigator.geolocation.getCurrentPosition(p=>{const {latitude:la,longitude:lo}=p.coords;
-   fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=en&lat=${la}&lon=${lo}`).then(r=>r.json()).then(v=>locate(la,lo,abByName(v.address&&v.address.state),"Your location")).catch(()=>locate(la,lo,null,"Your location"))},()=>toast("Location permission was not given"),{timeout:10000});}
+   locate(la,lo,stateAt(la,lo),"Your location")},()=>toast("Location permission was not given"),{timeout:10000});}
 /*END LOCATE*/
 
 /*HOME2*/
 // ---------- Landing page: one question, numbers first, interactive map ----------
 const NAT=[["543","MPs","with their fund spending","#/states"],["4,123","MLAs","from ECI results","#/states"],["683","District Collectors","named from official sites","#/states"],["2.27 lakh","village panchayats","each with its own page","#/find"],["5.82 lakh","villages","searchable by name","#/find"],["5,191","town councils","money in and out, schemes","#/find"],
  ["146","cities","ward by ward","#/find"],["38.8%","of MP funds","actually paid out this term","#/india/mpl,all"],["1.25 lakh","payments","to named vendors from MP funds","#/india/mpl,all"],["87.2%","of panchayat grants","released by the Centre, 2021-26","#/india/fcrel,all"],["93.4%","of rural roads","sanctioned under PMGSY are built","#/india/pmg,all"],["692","audit findings","by the CAG on public works","#/states"]];
-function homeTiles(){return `<div class="nat">${NAT.map((n,i)=>`<a class="natt" href="${n[3]}" style="--i:${i}"><b data-count="${esc(n[0])}">${esc(n[0])}</b><span>${esc(n[1])}</span><small>${esc(n[2])}</small></a>`).join("")}</div>`;}
+const dShort=d=>{const m=String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${+m[3]} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]} ${m[1]}`:""};
+const lakhs=n=>n>=1e5?(n/1e5).toFixed(2).replace(/\.?0+$/,"")+" lakh":fmtN(n);
+function natLive(){const M=(INDIA&&INDIA.meta)||{}, mp=M.mp, pg=M.pmg;
+  return NAT.map(n=>n[1]==="of MP funds"&&mp&&mp.pct!=null?[mp.pct+"%",n[1],"actually paid out this term · as of "+dShort(mp.as_of),n[3]]
+    :n[1]==="payments"&&mp&&mp.payments?[lakhs(mp.payments),n[1],"to named vendors from MP funds · as of "+dShort(mp.as_of),n[3]]
+    :n[1]==="of rural roads"&&pg&&pg.pct!=null?[pg.pct+"%",n[1],"sanctioned under PMGSY are built · as of "+dShort(pg.as_of),n[3]]:n)}
+function homeTiles(){return `<div class="nat">${natLive().map((n,i)=>`<a class="natt" href="${n[3]}" style="--i:${i}"><b data-count="${esc(n[0])}">${esc(n[0])}</b><span>${esc(n[1])}</span><small>${esc(n[2])}</small></a>`).join("")}</div>`;}
 function statePanelHtml(s){if(!s) return `<p class="note" style="margin:0">Hover or tap a state</p>`;
-  const kv=[["MP fund paid out",s.mpl!=null?s.mpl+"%":"NF"],["Panchayat grants released",s.fcrel!=null?s.fcrel+"%":"NF"],["Collectors named",s.dcn!=null?s.dcn:"NF"],["Rural jobs spend",s.mg?"₹"+fmtN(Math.round(s.mg[0]))+" cr":"NF"],["Rural roads awarded",s.pmg?fmtN(s.pmg)+" km":"NF"],["Gram panchayats",s.gp?fmtN(s.gp):"NF"]];
+  const kv=[["MP fund paid out, this term",s.mpl!=null?s.mpl+"%":"Not published"],["Panchayat grants released, 2021-26",s.fcrel!=null?s.fcrel+"%":"Not published"],["Collectors named",s.dcn!=null?s.dcn:"Not published"],["Rural jobs spend, 2025-26",s.mg?"₹"+fmtN(Math.round(s.mg[0]))+" cr":"Not published"],["Rural roads sanctioned (PMGSY)",s.pmg?fmtN(s.pmg)+" km":"Not published"],["Gram panchayats",s.gp?fmtN(s.gp):"Not published"]];
   return `<p class="sp-n">${esc(s.n)}</p><p class="note" style="margin:0 0 10px">${s.ut?"Union territory":"State"} · ${s.pc} Lok Sabha seats${chainLive(s)?" · full chain named":""}</p><div class="sp-g">${kv.map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b></div>`).join("")}</div><a class="btn" href="${stateHref(s)}" style="margin-top:12px;display:inline-block">Open ${esc(s.n)} →</a>`;}
 function indiaHome(arg){
   const [metric0,filt0]=String(arg||"").split(","); const metric=IMET[metric0]?metric0:"mpl", filt=IFILT[filt0]?filt0:"all";
@@ -1918,7 +1950,7 @@ function townPage(ab,id){const T=VIEW.towns&&VIEW.towns[id]; const st=INDIA.stat
     ${!T.sbm&&!T.pmay&&!T.amrut?`<tr><td colspan="2" class="note">No scheme records matched to this council.</td></tr>`:""}</table></div></div>
   ${T.scm?`<div class="card"><p class="ct">Smart City projects${T.scm.spv?" · "+esc(T.scm.spv):""}</p><p class="cs">Smart Cities Mission, official totals as of ${esc(T.scm.t[8]||"")}</p>
    <div class="kpis">${[["Projects",fmtN(T.scm.t[0]||0),"₹"+fmtN(Math.round(T.scm.t[1]||0))+" cr"],["Completed",fmtN(T.scm.t[2]||0),"₹"+fmtN(Math.round(T.scm.t[3]||0))+" cr"],["Still ongoing",fmtN(T.scm.t[4]||0),"₹"+fmtN(Math.round(T.scm.t[5]||0))+" cr"],["Central funds used",T.scm.t[6]?Math.round((T.scm.t[7]||0)/T.scm.t[6]*100)+"%":"NF","₹"+fmtN(Math.round(T.scm.t[7]||0))+" of ₹"+fmtN(Math.round(T.scm.t[6]||0))+" cr claimed"]].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join("")}</div>
-   ${T.scm.p.length?`<details class="past"><summary>${T.scm.np} projects found${T.scm.p.length<T.scm.np?", largest "+T.scm.p.length+" shown":""}${T.scm.t[0]&&T.scm.p[0][8]?` (official count ${fmtN(T.scm.t[0])})`:""}</summary>${T.scm.note?`<p class="note">${esc(T.scm.note)}</p>`:""}<table class="kv wrap">${T.scm.p.map(p=>`<tr><td>${esc(p[0])}<div class="note">${p[8]?`<span class="v ${p[8]==="Reported"?"reported":"early"}">${esc(p[8])}</span> · `:""}${esc(p[1])}${p[4]?" · "+esc(p[4]):""}${p[7]?" · as of "+esc(p[7]):""}</div></td><td>${esc(p[3])}${p[5]?`<div class="note">${esc(p[5])}</div>`:""}</td><td class="num">${p[2]!=null?"₹"+p[2]+" cr":""}</td></tr>`).join("")}</table></details>`:`<p class="note">A project-by-project list of works for this city is not published openly.</p>`}${T.scm.nplan?`<details class="past"><summary>${T.scm.nplan} items in the city's Smart City plan${T.scm.plan.length<T.scm.nplan?", largest "+T.scm.plan.length+" shown":""}</summary><p class="note">Plans from the approved Smart City Proposal, not built or tendered works.</p><table class="kv wrap">${T.scm.plan.map(p=>`<tr><td>${esc(p[0])}<div class="note">${esc(p[1])}</div></td><td class="num">${p[2]!=null?"₹"+p[2]+" cr planned":""}</td></tr>`).join("")}</table></details>`:""}</div>`:""}
+   ${T.scm.p.length?`<details class="past"><summary>${T.scm.np} projects found${T.scm.p.length<T.scm.np?", largest "+T.scm.p.length+" shown":""}${T.scm.t[0]&&T.scm.p[0][8]?` (official count ${fmtN(T.scm.t[0])})`:""}</summary>${T.scm.note?`<p class="note">${esc(T.scm.note)}</p>`:""}<table class="kv wrap">${T.scm.p.map(p=>`<tr><td>${esc(p[0])}<div class="note">${p[8]?`<span class="v ${p[8]==="Reported"?"reported":"early"}">${esc(p[8])}</span> · `:""}${esc(p[1])}${p[4]?" · "+esc(p[4]):""}${p[7]?" · as of "+esc(p[7]):""}</div></td><td>${esc(p[3])}${(String(p[7]||"").match(/\d{4}/)||[9999])[0]<2025?`<div class="note">status in ${esc((String(p[7]).match(/\d{4}/)||[""])[0])}, not current</div>`:""}${p[5]?`<div class="note">${esc(p[5])}</div>`:""}</td><td class="num">${p[2]!=null?"₹"+p[2]+" cr":""}</td></tr>`).join("")}</table><p class="note">Each project's status is as its source recorded it on that date. The completed count above is the current official total.</p></details>`:`<p class="note">A project-by-project list of works for this city is not published openly.</p>`}${T.scm.nplan?`<details class="past"><summary>${T.scm.nplan} items in the city's Smart City plan${T.scm.plan.length<T.scm.nplan?", largest "+T.scm.plan.length+" shown":""}</summary><p class="note">Plans from the approved Smart City Proposal, not built or tendered works.</p><table class="kv wrap">${T.scm.plan.map(p=>`<tr><td>${esc(p[0])}<div class="note">${esc(p[1])}</div></td><td class="num">${p[2]!=null?"₹"+p[2]+" cr planned":""}</td></tr>`).join("")}</table></details>`:""}</div>`:""}
   ${T.fc15?`<div class="card"><p class="ct">Finance Commission grants released to this council</p><p class="cs">15th Finance Commission, from the state's release orders</p><table class="kv fit">${T.fc15.map(r=>`<tr><td>${esc(r[0])}<div class="note">${esc(r[5]||"")}${r[7]?" · released "+esc(r[7]):""}${r[8]?` · <a href="${safeUrl(r[8])}" target="_blank" rel="noopener">order</a>${r[9]?", page "+esc(String(r[9])):""}`:""}${r[10]?"":" · scanned order: check the amount on the page"}</div><div class="note">${r[1]!=null?"Tied (water, sanitation) "+rs(r[1]):""}${r[2]!=null?" · untied "+rs(r[2]):""}${r[3]!=null?" · million-plus city grant "+rs(r[3]):""}</div></td><td class="num">${rs(r[4])}</td></tr>`).join("")}</table></div>`:""}
   ${T.amrut&&T.amrut[2].length?`<div class="card"><p class="ct">AMRUT projects here</p><p class="cs">Largest first, with status</p><table class="kv wrap">${T.amrut[2].map(p=>`<tr><td>${esc(p[0])}<div class="note">${esc(p[3])} · ${esc(p[4])}</div></td><td>${esc(p[2])}</td><td class="num">${p[1]!=null?"₹"+p[1]+" cr":""}</td></tr>`).join("")}</table></div>`:""}`;}
 /*END TOWN*/
@@ -1938,6 +1970,11 @@ const GLRE=new RegExp("\\b("+Object.keys(GLOSS).sort((a,b)=>b.length-a.length).j
 function glossify(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("abbr,script,style,svg,input,textarea,.mono,code")?NodeFilter.FILTER_REJECT:(GLRE.lastIndex=0,GLRE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT)});
  const seen=new Set(),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
  nodes.forEach(n=>{const f=document.createDocumentFragment();let last=0;n.nodeValue.replace(GLRE,(m,k,i)=>{f.append(n.nodeValue.slice(last,i));if(seen.has(k)){f.append(m)}else{seen.add(k);const a=document.createElement("abbr");a.className="g";a.title=GLOSS[k];a.tabIndex=0;a.textContent=m;f.append(a)}last=i+m.length});f.append(n.nodeValue.slice(last));n.replaceWith(f)});}
+const PRIVACY=`<div class="card" id="privacy"><p class="ct">Privacy</p>
+ <p style="margin:6px 0 0">No accounts, no cookies, no analytics, no tracking. Your browser remembers only your light or dark theme choice.</p>
+ <p style="margin:6px 0 0"><b>Near me</b> works out your state on your own device. This site does not send your location anywhere.</p>
+ <p style="margin:6px 0 0">Three outside services are contacted: <b>Google Fonts</b> supplies the typefaces on every visit; <b>OpenStreetMap</b>'s search service receives what you typed, only when you choose "Search streets and landmarks on the map"; <b>mugilu.live</b> receives the coordinates of the place whose page you open (a village or district, not you) to show live weather and air warnings. The site is hosted on GitHub Pages, which keeps standard server logs.</p>
+ <p class="note" style="margin:8px 0 0">Names of officials and representatives come from records the government publishes. To ask for a correction or removal, use <a href="https://github.com/Ashwask/whos-answerable/issues/new" target="_blank" rel="noopener">Report an error</a>.</p></div>`;
 /*PUBLIC*/
 // ---------- Public build: declared records show only figures read from the ECI affidavit itself ----------
 const ECIF=[["pending_cases","Criminal cases pending",v=>v],["charges_framed","Cases where charges are framed",v=>v],["convictions","Convictions",v=>v],["assets_rs","Total assets",v=>fmtCr(v)],["liabilities_rs","Total liabilities",v=>fmtCr(v)]];
@@ -1979,7 +2016,7 @@ async function render(){
     case "gp": html=gpPage(a); key="find"; break;
     case "rep": html=repPage(a,location.hash.split("/")[3]); key="state"; break;
     case "ward": html=ward(a); key="find"; break;
-    case "sources": html=`<div id="srcpage">${DISCLAIMER}${sources()}<div class="card"><p class="ct">What is live, state by state</p><p class="cs"><b>${INDIA.states.filter(chainLive).length} of ${INDIA.states.length}</b> states and UTs have every link in the chain fully named from official records; the rest are partly named · ● complete · ◐ named but partial · ○ being collected</p>${coverageTable()}</div>${sourceRegister()}${freshnessCard()}${licenceCard()}</div>`; key="sources"; break;
+    case "sources": html=`<div id="srcpage">${DISCLAIMER}${PRIVACY}${sources()}<div class="card"><p class="ct">What is live, state by state</p><p class="cs"><b>${INDIA.states.filter(chainLive).length} of ${INDIA.states.length}</b> states and UTs have every link in the chain fully named from official records; the rest are partly named · ● complete · ◐ named but partial · ○ being collected</p>${coverageTable()}</div>${sourceRegister()}${freshnessCard()}${licenceCard()}</div>`; key="sources"; break;
     case "state": html=legacyGo("state",a); break;
     case "seats": html=seats(); key="state"; break;
     case "dcs": html=dcs(); key="state"; break;
@@ -2002,7 +2039,7 @@ async function render(){
   }
   $("#app").className=["state","seats","dcs","contractors","map","street","sources","city","ward","karnataka","district","mla","declared","rep","heads","promises","ulbs","gp","india","in","d","g","mp","c","w","schemes","states","find","t",""].includes(r||"")?"wrap wide":"wrap";
   html=noteBanner()+html;
-  $("#app").innerHTML=html; if(r!=="sources") stripSources($("#app")); glossify($("#app")); window.scrollTo(0,0);
+  $("#app").innerHTML=html; if(r!=="sources") stripSources($("#app")); glossify($("#app")); $("#app").querySelectorAll("svg:not([aria-label])").forEach(g=>{const c=g.closest(".card");const t=c&&c.querySelector(".ct,.kicker,h2");g.setAttribute("role","img");g.setAttribute("aria-label",(t?t.textContent.trim():"Chart").slice(0,120))}); window.scrollTo(0,0);
   [...$("#app").children].forEach((el,i)=>el.style.setProperty("--i",Math.min(i,14)));
   document.querySelectorAll("#nav a").forEach(x=>x.classList.toggle("on",x.dataset.k===key));
   if(!r||r==="india"||r==="find") wireSearch();
@@ -2013,7 +2050,7 @@ async function render(){
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("abbr.g");const t=$("#tip");if(a&&t){const r=a.getBoundingClientRect();t.textContent=a.title;t.style.left=Math.min(r.left,innerWidth-260)+"px";t.style.top=(r.bottom+scrollY+6)+"px";t.style.opacity=1;t.classList.add("on");setTimeout(()=>{t.style.opacity=0;t.classList.remove("on")},4000)}});
 try{localStorage.removeItem("wa_state")}catch(e){}
 addEventListener("unhandledrejection",e=>document.body.setAttribute("data-jserr",String(e.reason&&e.reason.message||e.reason)));
-const safeRender=()=>render().catch(err=>{console.warn(err);need(ALLDS).then(render)});
+const safeRender=()=>render().catch(err=>{console.warn(err);$("#app").className="";$("#app").innerHTML=topbar("#/","India")+`<h1>This page is not available</h1><p class="sub">The data for this address is not published on the site yet, or the link is incomplete.</p><div class="card">${row("#/","Back to the India page","","",`<span class="chev">›</span>`)}${row("#/find","Search for your street, village or town","","",`<span class="chev">›</span>`)}</div>`;window.scrollTo(0,0)});
 addEventListener("hashchange",safeRender); safeRender();
 </script>
 </body>

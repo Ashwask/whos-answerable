@@ -63,9 +63,9 @@ Then open http://localhost:8000.
 
 ## Licence
 
-Code, design, text and compiled data: **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**, see `LICENSE`.
+Code, design, text, and data compiled from sources that allow it: **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**, see `LICENSE`.
 
-Third-party datasets keep their own licences (ODbL, GPL-3.0, ODC-BY, CC BY, CC0, GODL-India). See `NOTICE.md` and the Licence card on the site's Sources page.
+Data built from share-alike sources (ODbL 1.0, GPL-3.0, CC BY-SA) is **not** under CC BY-NC: it keeps its source's licence and can be reused on those terms, including commercially. `DATA-LICENCES.md` lists every such file and field. Other credits are in `NOTICE.md` and on the Licence card on the site's Sources page.
 
 ## Privacy
 
