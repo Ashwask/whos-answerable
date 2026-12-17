@@ -53,6 +53,8 @@ def st_abbr(name):
 
 
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+# vendor "names" that are really a bank account, IFSC code, PAN or GSTIN
+PAYEE_ID = re.compile(r"^(?:\d{9,18}|[A-Z]{3}[PCHFATBLJG][A-Z]\d{4}[A-Z]|\d{2}[A-Z]{5}\d{4}[A-Z0-9]{4}|[A-Z]{4}0[A-Z0-9]{6}|[A-Z]{2,8}\d{6,})$")
 PHONE = re.compile(r"(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)")
 
 
@@ -73,6 +75,8 @@ SUFFIX = [(r"\bPVT\.?\b|\bPRIVATE\b", "PVT"), (r"\bLTD\.?\b|\bLIMITED\b", "LTD")
 def norm_contractor(raw):
     if not raw:
         return None
+    if raw.startswith("Payee name not given"):
+        return raw
     s = scrub(raw).upper().replace("&", " AND ")
     for p, r in SUFFIX:
         s = re.sub(p, r, s)
@@ -189,6 +193,8 @@ def build_records(get_rows, as_of):
         for r in exp:
             st = st_abbr(r.get("STATE_NAME"))
             raw = scrub(r.get("VENDOR_NAME"))
+            if raw and PAYEE_ID.match(raw.strip()):
+                raw = "Payee name not given (account or tax number in the record)"
             vendors.append({"house": house, "mp": r["MP_NAME"].strip(), "constituency_raw": r.get("CONSTITUENCY"), "dept": r.get("IDA_NAME"),
                             "title": scrub(r.get("ACTIVITY_NAME")), "work_id": r.get("WORK_ID"), "value_rs": r.get("FUND_DISBURSED_AMT"),
                             "contractor": norm_contractor(raw), "contractor_id": r.get("VENDOR_ID"),
