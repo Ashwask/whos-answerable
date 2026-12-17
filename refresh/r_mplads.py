@@ -54,7 +54,22 @@ def st_abbr(name):
 
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 # vendor "names" that are really a bank account, IFSC code, PAN or GSTIN
-PAYEE_ID = re.compile(r"^(?:\d{9,18}|[A-Z]{3}[PCHFATBLJG][A-Z]\d{4}[A-Z]|\d{2}[A-Z]{5}\d{4}[A-Z0-9]{4}|[A-Z]{4}0[A-Z0-9]{6}|[A-Z]{2,8}\d{6,})$")
+PAYEE_TOK = re.compile(r"(?<![A-Za-z0-9])(?:\d{9,18}|[A-Za-z]{3}[PCHFATBLJGpchfatbljg][A-Za-z]\d{4}[A-Za-z]|\d{2}[A-Za-z]{5}\d{4}[A-Za-z0-9]{4}|[A-Za-z]{4}0[A-Za-z0-9]{6})(?![A-Za-z0-9])")
+PAYEE_ONLY = re.compile(r"^[A-Za-z]{2,8}\d{6,}$")
+NOT_GIVEN = "Payee name not given (account or tax number in the record)"
+
+
+def unid(name):
+    """Drop bank account, IFSC, PAN and GSTIN tokens from a payee name; if nothing readable is left, say so."""
+    t = name.strip()
+    if PAYEE_ONLY.match(t):
+        return NOT_GIVEN
+    if not PAYEE_TOK.search(t):
+        return name
+    y = PAYEE_TOK.sub(" ", t)
+    y = re.sub(r"(?i)\b(?:a/?c(?:\s*no)?|account(?:\s*no)?|ifsc(?:\s*code)?|pan|gstin?)\b[\s.:#-]*", " ", y)
+    y = re.sub(r"\s+", " ", y).strip(" ,;:-/.()")
+    return y if re.search(r"[A-Za-z]{3}", y) else NOT_GIVEN
 PHONE = re.compile(r"(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)")
 
 
@@ -173,6 +188,8 @@ def build_records(get_rows, as_of):
                         agg[k(r)]["sanc_amt"] += r.get("SANCTION_AMOUNT") or r.get("SANCTIONED_AMOUNT") or 0; agg[k(r)]["sanc_n"] += 1
                 del rows
                 gc.collect()
+        if not exp:
+            raise C.Unreachable(f"empty expenditure report for {tag}")
         for r in sorted(alloc, key=lambda r: (r.get("STATE_NAME") or "", r.get("CONSTITUENCY") or "")):
             key = k(r)
             a = agg.get(key, collections.Counter())
@@ -193,8 +210,8 @@ def build_records(get_rows, as_of):
         for r in exp:
             st = st_abbr(r.get("STATE_NAME"))
             raw = scrub(r.get("VENDOR_NAME"))
-            if raw and PAYEE_ID.match(raw.strip()):
-                raw = "Payee name not given (account or tax number in the record)"
+            if raw:
+                raw = unid(raw)
             vendors.append({"house": house, "mp": r["MP_NAME"].strip(), "constituency_raw": r.get("CONSTITUENCY"), "dept": r.get("IDA_NAME"),
                             "title": scrub(r.get("ACTIVITY_NAME")), "work_id": r.get("WORK_ID"), "value_rs": r.get("FUND_DISBURSED_AMT"),
                             "contractor": norm_contractor(raw), "contractor_id": r.get("VENDOR_ID"),
@@ -274,6 +291,23 @@ def india_fields(india, out, index):
     return india
 
 
+def guard(old_idx, index):
+    """MP fund payments only ever add up over a term. Refuse to publish a week where they fall sharply,
+    which means a report came back empty, truncated or with renamed fields."""
+    rows = lambda ix: [r for v in ix.values() for r in v]
+    spent = lambda ix: sum(r[5] or 0 for r in rows(ix))
+    vend = lambda ix: sum(r[7] or 0 for r in rows(ix))
+    o_sp, n_sp, o_v, n_v = spent(old_idx), spent(index), vend(old_idx), vend(index)
+    if o_sp and n_sp < 0.9 * o_sp:
+        raise ValueError(f"total paid out fell from {o_sp:,.0f} to {n_sp:,.0f}; not publishing")
+    if o_v and n_v < 0.9 * o_v:
+        raise ValueError(f"named vendors fell from {o_v} to {n_v}; not publishing")
+    was = {r[0]: r[5] or 0 for r in rows(old_idx)}
+    zeroed = [r[0] for r in rows(index) if was.get(r[0], 0) > 0 and not (r[5] or 0)]
+    if len(zeroed) > 5:
+        raise ValueError(f"{len(zeroed)} MPs went from paid to zero ({', '.join(zeroed[:5])}...); not publishing")
+
+
 def refresh(stage, get_rows=None, as_of=None):
     as_of = as_of or C.today()
     D = C.data_dir()
@@ -283,6 +317,7 @@ def refresh(stage, get_rows=None, as_of=None):
     old_as_of = m.group(1) if m else None
     out, vendors, unmatched = build_records(get_rows or get_rows_live, as_of)
     files, index = build_shards(out, vendors, as_of)
+    guard(old_idx, index)
     new_n = sum(len(v) for v in index.values())
     changed = 0
     for i, rec in files.items():
