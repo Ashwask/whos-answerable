@@ -1635,7 +1635,7 @@ function ulbStateCard(s,dn){const U=VIEW.ulb; if(!U||!U.rows.length) return "";
 /*END ULBN*/
 
 /*CITYN*/
-// ---------- Cities: ward pages for 146 cities (ward maps, AC/PC, corporators, ward officers) ----------
+// ---------- Cities: ward pages for 145 cities (ward maps, AC/PC, corporators, ward officers) ----------
 function cityStatus(x){return x&&x.name?["early",x.status==="official"?"Official record":"Reported"]:["hidden","Not published"]}
 const mapCheck=M=>{const c=M&&M.check;if(!c||c.same_delimitation!==false) return "";return `<div class="card locnote" style="border-color:var(--amber)"><b>This ward map is older than the current council.</b> <span class="note">The council now has ${c.official_count??"a different number of"} wards; this map has ${c.our_count}. ${esc(c.note||"")} Corporators are shown only where the ward is confirmed to be the same.</span></div>`};
 function cityPage(sl,zone){const C=VIEW.city, W=VIEW.wards, SH=VIEW.shapes; const Z=zone?decodeURIComponent(zone).replace("-","/"):null; if(!W) return indiaHome();
@@ -1801,7 +1801,7 @@ function findPage(){return `<header class="top">${brand}</header><h1 class="hero
   <div class="search"><input id="q" type="search" autocomplete="off" placeholder="Street, area, village, panchayat, town, district or pincode" aria-label="Search a place" autofocus><button class="btn ghost locbtn" type="button" onclick="myLocation()">📍 Use my location</button></div>
   <div class="sugg card" id="sugg"></div>
   <div class="card"><p class="ct">Examples</p><div class="chips"><a class="chip" href="#/street/west">Kumara Park West, Bengaluru</a><a class="chip" href="#/w/mumbai/1">Prabhag 1, Mumbai</a><a class="chip" href="#/gp/219095">Marali, Koppal</a><a class="chip" href="#/g/UP/118/42727">Abhaudopura, Agra</a><a class="chip" href="#/c/chennai">Chennai wards</a></div>
-  <p class="note" style="margin-top:8px">Street-level detail (each bill, engineer and contractor) is live for Bengaluru. Wards in 146 cities and 2.27 lakh village panchayats show the chain, money and audits.</p></div>`;}
+  <p class="note" style="margin-top:8px">Street-level detail (each bill, engineer and contractor) is live for Bengaluru. Wards in 145 cities and 2.27 lakh village panchayats show the chain, money and audits.</p></div>`;}
 /*END NAV*/
 
 /*SRCREG*/
@@ -1818,7 +1818,7 @@ const SRCREG=[
  ["Money","Smart City works, 28 cities without an official project list","Smart City company annual reports and tender notices, corporation budget books, CAG state audits, PIB; news where no record exists (marked Reported); approved Smart City Proposals shown separately as plans. Some official files read from Internet Archive copies of the original","Official / Reported","13 Dec 2026"],
  ["Places","Gram panchayats, villages, districts (LGD)","Local Government Directory via bharatlas (urbanmorph/geodata)","Official","Dec 2023 map"],
  ["Places","Assembly and Lok Sabha boundaries","ECI delimitation via bharatlas","Official","2008 delimitation"],
- ["Places","City ward boundaries (146 cities)","bharatlas city layers (OpenCity, DataMeet, GSDL) and Swachh Bharat Mission ward map","Official","varies by city"],
+ ["Places","City ward boundaries (145 cities)","bharatlas city layers (OpenCity, DataMeet, GSDL) and Swachh Bharat Mission ward map","Official","varies by city"],
  ["Money","MP funds (MPLADS) and 1.25 lakh vendor payments","MPLADS eSAKSHI public dashboard (mplads.mospi.gov.in)","Official","12 Dec 2026"],
  ["Money","Rural jobs (MGNREGA)","Ministry of Rural Development via data.gov.in and bharatlas","Official","2025-26; 2026-27 April"],
  ["Money","15th Finance Commission grants, per state and per panchayat","15th FC report; Ministry of Panchayati Raj and Finance Lok Sabha answers; eGramSwaraj financial reports","Official","17 Mar 2026; GP 2025-26"],
@@ -1901,7 +1901,7 @@ function myLocation(){if(!navigator.geolocation) return toast("Location is not a
 /*HOME2*/
 // ---------- Landing page: one question, numbers first, interactive map ----------
 const NAT=[["543","MPs","with their fund spending","#/states"],["4,123","MLAs","from ECI results","#/states"],["683","District Collectors","named from official sites","#/states"],["2.27 lakh","village panchayats","each with its own page","#/find"],["5.82 lakh","villages","searchable by name","#/find"],["5,191","town councils","money in and out, schemes","#/find"],
- ["146","cities","ward by ward","#/find"],["38.8%","of MP funds","actually paid out this term","#/india/mpl,all"],["1.25 lakh","payments","to named vendors from MP funds","#/india/mpl,all"],["87.2%","of panchayat grants","released by the Centre, 2021-26","#/india/fcrel,all"],["93.4%","of rural roads","sanctioned under PMGSY are built","#/india/pmg,all"],["692","audit findings","by the CAG on public works","#/states"]];
+ ["145","cities","ward by ward","#/find"],["38.8%","of MP funds","actually paid out this term","#/india/mpl,all"],["1.25 lakh","payments","to named vendors from MP funds","#/india/mpl,all"],["87.2%","of panchayat grants","released by the Centre, 2021-26","#/india/fcrel,all"],["93.4%","of rural roads","sanctioned under PMGSY are built","#/india/pmg,all"],["692","audit findings","by the CAG on public works","#/states"]];
 const dShort=d=>{const m=String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${+m[3]} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]} ${m[1]}`:""};
 const lakhs=n=>n>=1e5?(n/1e5).toFixed(2).replace(/\.?0+$/,"")+" lakh":fmtN(n);
 function natLive(){const M=(INDIA&&INDIA.meta)||{}, mp=M.mp, pg=M.pmg;
