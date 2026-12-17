@@ -264,6 +264,7 @@ def build_shards(out, vendors, as_of):
                "works_sanctioned": o.get("works_sanctioned"), "works_completed": o["works_completed"],
                "vendors": vend[:40], "n_vendors": len(vend), "n_payments": len(rows), "agencies": ags[:8], "works": works[:60],
                "source": src, "status": o["status"]}
+        rec["flag"] = o["flag"] = mp_flag(o["name"], o.get("works_sanctioned"), len(rows), as_of)
         prev = files.get(i)
         # a seat listed twice (by-election: outgoing and incoming MP) keeps the record with money attached
         if prev is None or (rec["allocated"] or 0) >= (prev["allocated"] or 0):
@@ -277,13 +278,26 @@ def build_shards(out, vendors, as_of):
         if ab == "DD":
             ab = "DN"
         index.setdefault(ab, []).append([i, o["house"], o["name"], o["pc"] if o["house"] == "LS" else "Rajya Sabha",
-                                         o["allocated"] or 0, o["spent"] or 0, o["works_completed"] or 0, files[i]["n_vendors"]])
+                                         o["allocated"] or 0, o["spent"] or 0, o["works_completed"] or 0, files[i]["n_vendors"], files[i].get("flag")])
     return files, index
+
+
+def mp_flag(name, works_sanctioned, n_payments, as_of):
+    """'early': term began within about the last year (Rajya Sabha names carry the term, e.g. '(2026-32)').
+    'nomatch': works are sanctioned but no payment could be matched to this MP, usually a spelling
+    difference between eSAKSHI reports; showing 0% paid out would be wrong."""
+    y = int(as_of[:4]); m = int(as_of[5:7])
+    t = re.search(r"\((\d{4})-\d{2,4}\)", name or "")
+    if t and int(t.group(1)) >= (y if m > 6 else y - 1):
+        return "early"
+    if (works_sanctioned or 0) > 0 and not n_payments:
+        return "nomatch"
+    return None
 
 
 def india_fields(india, out, index):
     for s in india["states"]:
-        ls = [o for o in out if o["house"] == "LS" and o["st"] == s["st"]]
+        ls = [o for o in out if o["house"] == "LS" and o["st"] == s["st"] and not o.get("flag")]
         a = sum(o["allocated"] or 0 for o in ls)
         sp = sum(o["spent"] or 0 for o in ls)
         s["mpl"] = round(100 * sp / a, 1) if a else None
@@ -334,7 +348,7 @@ def refresh(stage, get_rows=None, as_of=None):
     stage.write("in/mp/index.json", C.ordered_like(old_idx, index), ea_idx)
     india, _, ea_in = C.read_shard("in/india.json")
     # national headline for the home page tiles, so they never go stale between refreshes
-    ls = [o for o in out if o["house"] == "LS"]
+    ls = [o for o in out if o["house"] == "LS" and not o.get("flag")]
     a = sum(o["allocated"] or 0 for o in ls)
     india.setdefault("meta", {})["mp"] = {"pct": round(100 * sum(o["spent"] or 0 for o in ls) / a, 1) if a else None,
                                           "payments": sum(r.get("n_payments") or 0 for r in files.values()), "as_of": as_of}

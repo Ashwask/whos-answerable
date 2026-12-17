@@ -463,7 +463,8 @@ function how(){
     ${row("","Delivered","","The record shows the work done and the money spent, with no failures found.",badge("delivered"))}
     ${row("","Behind","","Official records show money unspent or works incomplete, compared with peers at the same point in their term.",badge("behind"))}
     ${row("","Not published","","The government has not published who decides or what was spent. A fact about the system, not the person.",badge("hidden"))}
-    ${row("","Too early","","Less than 12 months in post.",badge("early"))}
+    ${row("","Too early","","Less than about 12 months in post. Shown, never ranked.",badge("early"))}
+    ${row("","Not matched","","The record exists but its parts could not be matched to the person (for example sanctioned works with no payments found under their name). Shown, never ranked.",badge("hidden"))}
     ${row("","Vacant","","The post exists but nobody holds it.",badge("vacant"))}
   </div>
   <h2>Evidence levels</h2>
@@ -1559,7 +1560,7 @@ const elCm=()=>EL().govt&&EL().govt.cm;
 const elRdMin=()=>{const g=EL().govt;return g&&g.ministers&&g.ministers.find(m=>/rural|panchayat/i.test(m.portfolio||""))};
 const tierTag=s=>s==="official"?"":" (news report)";
 const repChip=(role,r,fallback,href)=>r?[role,esc(tcase(r[0]))+(r[1]?` · ${esc(r[1])}`:""),href||r[4]||""]:[role,fallback||"Not found","","hid"];
-const mpFund=pcid=>{const L=VIEW.mpi&&VIEW.elab&&VIEW.mpi[VIEW.elab];const x=L&&L.find(y=>y[0]===pcid);return x?` · fund paid out ${pctS(x[5],x[4])}%`:""};
+const mpFund=pcid=>{const L=VIEW.mpi&&VIEW.elab&&VIEW.mpi[VIEW.elab];const x=L&&L.find(y=>y[0]===pcid);return x?(x[8]&&MPFLAG[x[8]]?` · fund: ${MPFLAG[x[8]][0].toLowerCase()}`:` · fund paid out ${pctS(x[5],x[4])}%`):""};
 const cmChip=()=>{const c=elCm();return c?["Chief Minister",esc(c.name)+tierTag(c.status),c.source]:pending("Chief Minister")};
 const rdChip=()=>{const m=elRdMin();return m?["Minister, Rural Development",esc(m.name)+tierTag(m.status),m.source]:["Minister, Rural Development",EL().govt?"Not in the published list":"Being collected","","hid"]};
 function stateGovtCard(s){const g=EL().govt, L=Object.entries(EL().mla), P=Object.entries(EL().mp);
@@ -1578,25 +1579,31 @@ function stateGovtCard(s){const g=EL().govt, L=Object.entries(EL().mla), P=Objec
 // ---------- Money: MPLADS per MP with named vendors, PMGSY road packages, open procurement ----------
 const cr=v=>"₹"+(v/1e7).toLocaleString("en-IN",{maximumFractionDigits:v>=1e9?0:2})+" cr";
 const pctS=(a,b)=>b?Math.round(a/b*1000)/10:null;
+// MPs not ranked on "paid out": too early in their term, or payments that could not be matched to them
+const MPFLAG={early:["Too early","In post for less than about a year, so the share paid out is not yet a fair measure."],
+  nomatch:["Not matched","Works are sanctioned, but no payment in the eSAKSHI payment report could be matched to this MP. This is usually a spelling difference between the government's reports, so 0% paid out would be wrong."]};
 function mpPage(id){const M=VIEW.mp; if(!M) return indiaHome();
   const st=INDIA.states.find(s=>s.st===M.st), sp=pctS(M.spent,M.allocated);
   return topbar(st?"#/in/"+st.st:"#/",st?st.n:"India")+`<p class="note" style="margin:0">${M.house==="LS"?"Lok Sabha MP · "+esc(tcase(M.pc||"")):"Rajya Sabha MP · "+esc(M.st_name)}</p><h1>${esc(tcase(M.name))}</h1>
   <div class="kpis"><div class="kpi"><span>MPLADS available</span><b>${cr(M.allocated||0)}</b><small>allocated so far this term</small></div>
-   <div class="kpi"><span>Actually paid out</span><b>${sp==null?"NF":sp+"%"}</b><small>${cr(M.spent||0)} to vendors</small></div>
+   <div class="kpi"><span>Actually paid out</span><b>${M.flag&&MPFLAG[M.flag]?MPFLAG[M.flag][0]:sp==null?"Not published":sp+"%"}</b><small>${M.flag?"not ranked":cr(M.spent||0)+" to vendors"}</small></div>
    <div class="kpi"><span>Works completed</span><b>${fmtN(M.works_completed||0)}</b><small>of ${fmtN(M.works_recommended||0)} recommended</small></div>
    <div class="kpi"><span>Vendors paid</span><b>${fmtN(M.n_vendors)}</b><small>${fmtN(M.n_payments)} payments</small></div></div>
+  ${M.flag&&MPFLAG[M.flag]?`<div class="card"><p class="ct">${MPFLAG[M.flag][0]}</p><p style="margin:6px 0 0">${MPFLAG[M.flag][1]} ${M.works_sanctioned?`${fmtN(M.works_sanctioned)} works worth ${cr(M.sanctioned||0)} are sanctioned.`:""}</p></div>`:""}
   <div class="grid2"><div class="card"><p class="ct">Who was paid</p><p class="cs">Vendors and contractors paid from this MP's fund, by value</p>${M.vendors.length?hbar(M.vendors.slice(0,15).map(v=>[tcase(v[0]),v[1]]),{fmt:cr,lw:220,W:560,tip:r=>{const v=M.vendors.find(x=>tcase(x[0])===r[0]);return `${r[0]}: ${cr(r[1])} in ${v?v[2]:"?"} payment${v&&v[2]>1?"s":""}`}}):"<p class='note'>No vendor payments recorded yet.</p>"}</div>
    <div class="card"><p class="ct">Who executed the works</p><p class="cs">Implementing agencies, by value paid</p>${M.agencies.length?hbar(M.agencies.map(a=>[a[0],a[1]]),{fmt:cr,lw:220,W:560,tip:r=>`${r[0]}: ${cr(r[1])}`}):"<p class='note'>None recorded.</p>"}</div></div>
   ${M.works.length?`<div class="card"><p class="ct">Biggest works paid for</p><p class="cs">Work, contractor and status, from eSAKSHI</p><table class="kv">${M.works.slice(0,30).map(w=>`<tr><td>${esc(w[1])}<div class="note">${esc(w[0])}${w[4]?" · last paid "+esc(w[4]):""}</div></td><td>${w[5].map(x=>esc(tcase(x))).join(", ")}</td><td class="num">${cr(w[2])}<div class="note">${esc(w[3]||"")}</div></td></tr>`).join("")}</table></div>`:""}
   <p class="note">Source: MPLADS eSAKSHI public dashboard (Ministry of Statistics and Programme Implementation), ${esc(dShort((String(M.source||"").match(/\d{4}-\d{2}-\d{2}/)||[""])[0])||"December 2026")}. Official record. "Paid out" is vendor payments divided by the amount allocated so far.</p>`;
 }
 function mpladsStateCard(s){const L=(VIEW.mpi||{})[EL()&&STAB?((VIEW.elab)||""):""]||[]; if(!L.length) return "";
-  const ls=L.filter(x=>x[1]==="LS").map(x=>[x,pctS(x[5],x[4])]).sort((a,b)=>(b[1]??-1)-(a[1]??-1)), rs=L.filter(x=>x[1]!=="LS");
+  const ls=L.filter(x=>x[1]==="LS"&&!x[8]).map(x=>[x,pctS(x[5],x[4])]).sort((a,b)=>(b[1]??-1)-(a[1]??-1)), rs=L.filter(x=>x[1]!=="LS"), fl=L.filter(x=>x[1]==="LS"&&x[8]);
+  const mpPct=x=>x[8]&&MPFLAG[x[8]]?MPFLAG[x[8]][0]:(pctS(x[5],x[4])??"Not published")+"%";
   return `<div class="card"><p class="ct">MP funds (MPLADS): how much each MP's fund has actually paid out</p><p class="cs">Share of the allocated amount paid to vendors so far · tap an MP to see who was paid</p>
    ${hbar(ls.map(([x,p])=>[tcase(x[2])+" · "+tcase(x[3]),p||0]),{fmt:v=>v+"%",lw:300,W:640,bh:12,gap:6,tip:r=>r[0]+": "+r[1]+"% paid out"})}
    <div class="chips" style="margin-top:8px">${ls.map(([x])=>`<a class="chip" href="#/mp/${x[0]}">${esc(tcase(x[2]))}</a>`).join("")}</div>
-   ${rs.length?`<details class="past"><summary>${rs.length} Rajya Sabha MPs from ${esc(s.n)}</summary><div class="chips">${rs.map(x=>`<a class="chip" href="#/mp/${x[0]}">${esc(tcase(x[2]))} <small>${pctS(x[5],x[4])??"NF"}%</small></a>`).join("")}</div></details>`:""}
-   <p class="note">Source: MPLADS eSAKSHI (MoSPI), 12 Dec 2026. Official record.</p></div>`;
+   ${fl.length?`<p class="note" style="margin:8px 0 4px">Not ranked:</p><div class="chips">${fl.map(x=>`<a class="chip" href="#/mp/${x[0]}">${esc(tcase(x[2]))} <small>${esc(mpPct(x))}</small></a>`).join("")}</div>`:""}
+   ${rs.length?`<details class="past"><summary>${rs.length} Rajya Sabha MPs from ${esc(s.n)}</summary><div class="chips">${rs.map(x=>`<a class="chip" href="#/mp/${x[0]}">${esc(tcase(x[2]))} <small>${esc(mpPct(x))}</small></a>`).join("")}</div></details>`:""}
+   <p class="note">Source: MPLADS eSAKSHI (MoSPI), ${esc(dShort(((INDIA.meta||{}).mp||{}).as_of)||"December 2026")}. Official record. "Too early": in post less than about a year. "Not matched": works sanctioned but no payment could be matched to the MP. Neither is ranked or counted in the state figure.</p></div>`;
 }
 function pmgsyCard(dn){const P=VIEW.pmgsy; if(!P) return ""; const k=Object.keys(P).find(x=>nkx(x)===nkx(dn)); const p=k&&P[k]; if(!p) return "";
   return `<div class="card"><p class="ct">Rural roads: who built them (PMGSY)</p><p class="cs">${fmtN(p.works)} road works in ${fmtN(p.packages)} contract packages · ${fmtN(Math.round(p.km))} km · ₹${fmtN(Math.round(p.agreement_cr))} cr in signed agreements · contractor named for ${fmtN(p.named_packages||0)} packages</p>
@@ -1846,7 +1853,7 @@ function sourceRegister(){const g=[...new Set(SRCREG.map(r=>r[0]))];
  return `<div class="card"><p class="ct">Every source behind this site</p><p class="cs">${SRCREG.length} datasets. Each figure on every page comes from one of these.</p>${g.map(k=>`<p class="lgl" style="margin:12px 0 4px">${k}</p><table class="kv">${SRCREG.filter(r=>r[0]===k).map(r=>`<tr><td>${esc(r[1])}<div class="note">${esc(r[2])}</div></td><td>${esc(r[3])}</td><td class="num">${esc(srcDate(r))}</td></tr>`).join("")}</table>`).join("")}</div>`;}
 const SRC_NOTE=/^\s*(Sources?\b|Source data|Works and agreements|Quoted from|Results from ECI|Official procurement|Contains data from|Collector: as printed|ZP CEO from|PDO, President|MLA and MP from|Constituencies are from|Officers shown as assigned, no verdicts\. MLA|Ward works, bills and budgets|Winning bid usually|Context, not a verdict|\(?Sources|.*via bharatlas|.*via mugilu)/i;
 // source lines move to the Sources page, but credits a licence requires, definitions and fairness caveats stay on the card
-const KEEP_NOTE=/Contains data from|licensed under|©|\bODbL\b|\bODC-BY\b|\bCC BY\b|\bGPL\b|no verdict|not a verdict|is vendor payments|keyword match|allegation|Informational only|status in \d{4}|not current/i;
+const KEEP_NOTE=/Contains data from|licensed under|©|\bODbL\b|\bODC-BY\b|\bCC BY\b|\bGPL\b|no verdict|not a verdict|is vendor payments|keyword match|allegation|Informational only|status in \d{4}|not current|Too early|Not matched/i;
 function stripSources(root){root.querySelectorAll("p.note, p.cs").forEach(p=>{if(SRC_NOTE.test(p.textContent)&&!KEEP_NOTE.test(p.textContent)&&!p.closest("#srcpage")) p.remove()})}
 /*END SRCREG*/
 
