@@ -1,5 +1,5 @@
 import json
-B='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities/more/cities/'
+B='./work/national/smartcities/more/cities/'
 PIB='https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/aug/doc202481363101.pdf'
 PIBN="PIB Aug 2024 annexure 'Smart Classes and Digital Libraries under SCM: city-wise details of completed projects' (Annexure-I to a Parliament reply); cost in Rs crore."
 def row(**k):

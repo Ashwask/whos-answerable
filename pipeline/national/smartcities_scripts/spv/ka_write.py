@@ -1,5 +1,5 @@
 import json, re
-R='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities/'
+R='./work/national/smartcities/'
 SRC='https://cag.gov.in/uploads/download_audit_report/2025/Appendicies-06981df9e1cf6c2.09173416.pdf'
 AS_OF='2026-12-13'
 d=json.load(open(R+'raw/spv_karnataka/parsed_stage1.json'))

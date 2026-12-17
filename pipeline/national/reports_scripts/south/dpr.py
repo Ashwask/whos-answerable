@@ -1,5 +1,5 @@
 import json, sys, os
-B="/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/"
+B="./work/national/"
 sys.path.insert(0,B+"reports_scripts")
 from states import ST; from net import sha256
 C="2026-12-12"

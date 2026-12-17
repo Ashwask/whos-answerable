@@ -1,6 +1,6 @@
 import sys, time, os, json, urllib.request, urllib.parse, hashlib, ssl
 UA="whos-answerable-civic/0.1 (transparency research)"
-STAMP="/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/fc15_ulb/raw/.last"
+STAMP="./work/national/fc15_ulb/raw/.last"
 def get(url, out=None, data=None, headers=None):
     host=urllib.parse.urlparse(url).netloc
     os.makedirs(STAMP,exist_ok=True)

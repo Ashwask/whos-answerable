@@ -1,5 +1,5 @@
 import json,re
-B='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities/more/'
+B='./work/national/smartcities/more/'
 SRC='https://web.archive.org/web/20221223210412/https://aurangabadsmartcity.in/assets/career/Project_Dashboard_.pdf'
 rows=[("Master System Integrator","ICT","Completed",176.58),("Integrated Municipal E-Governance System","E-governance","On going",26.99),
 ("Geographic Information System survey for Aurangabad city","E-governance","On going",11.79),("Integrated Security and Operations Platform","ICT","On going",28.73),

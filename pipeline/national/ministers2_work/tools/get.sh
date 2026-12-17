@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: get.sh URL OUTNAME  -> saves to ministers2_work/dl/OUTNAME, prints text (html stripped / pdftotext) to stdout (first 400 lines unless N set)
-W=/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/ministers2_work
+W=./work/national/ministers2_work
 URL="$1"; OUT="$W/dl/$2"; N=${N:-400}
 HOST=$(echo "$URL" | awk -F/ '{print $3}')
 LOCK="$W/hostlock/$HOST"

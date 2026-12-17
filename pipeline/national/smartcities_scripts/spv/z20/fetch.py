@@ -1,6 +1,6 @@
 import sys, os, re, time, urllib.request, ssl, hashlib, urllib.parse
 UA="whos-answerable-civic/0.1 (transparency research)"
-BASE="/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities/raw"
+BASE="./work/national/smartcities/raw"
 slug, url = sys.argv[1], sys.argv[2]
 mode = sys.argv[3] if len(sys.argv)>3 else "links"
 d=os.path.join(BASE,"spv_"+slug); os.makedirs(d,exist_ok=True)

@@ -1,6 +1,6 @@
 import json, re, io, time, random, urllib.request, urllib.parse, os, sys
 import pandas as pd
-D='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national'
+D='./work/national'
 UA="whos-answerable-civic/0.1 (transparency research)"
 YEARS={'AP':2024,'AR':2024,'OD':2024,'SK':2024,'HR':2024,'JK':2024,'MH':2024,'JH':2024,'DL':2025,'BR':2025,'AS':2026,'KL':2026,'PY':2026,'TN':2026,'WB':2026,
 'MZ':2023,'MP':2023,'RJ':2023,'TS':2023,'CG':2023,'KA':2023,'GA':2022,'GJ':2022,'HP':2022,'MN':2022,'ML':2023,'NL':2023,'PB':2022,'TR':2023,'UP':2022,'UK':2022}

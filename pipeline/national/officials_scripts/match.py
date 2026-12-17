@@ -1,6 +1,6 @@
 import json, re, glob, os, difflib
 from bs4 import BeautifulSoup
-S='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/officials'
+S='./work/national/officials'
 SUB={'andamannicobar':'AN','andhrapradesh':'AP','arunachalpradesh':'AR','bihar':'BR','chhattisgarh':'CG','ddd':'DN','delhi':'DL','goa':'GA','gujarat':'GJ','haryana':'HR','himachalpradesh':'HP','jammukashmir':'JK','jharkhand':'JH','karnataka':'KA','kerala':'KL','ladakh':'LA','madhyapradesh':'MP','maharashtra':'MH','manipur':'MN','meghalaya':'ML','mizoram':'MZ','nagaland':'NL','puducherry':'PY','punjab':'PB','sikkim':'SK','tamilnadu':'TN','telangana':'TS','tripura':'TR','uttarakhand':'UK','uttarpradesh':'UP','westbengal':'WB'}
 master=json.load(open(S+'/work/master.json'))
 def norm(x): return re.sub(r'[^a-z]','',x.lower().replace('district',''))

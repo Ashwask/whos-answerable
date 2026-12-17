@@ -67,4 +67,4 @@ spec={"city":"Tiruchirappalli","slug":"tiruchirappalli","projects":rows,
 "gap_extra":"Rows are budget-book estimates (corporation budgets 2021-22, 2022-23, 2023-24); 9 rows are 2021-22 'to be carried out' items not traced to completion, and 7 smart roads are 2022-23 budget proposals. Some overlap with packaged works is possible but matched items were merged. Includes Rs 65.61 cr SCM convergence grant to AMRUT UGSS.",
 "extra_urls":[U+'budget_25_26_English.pdf','https://www.trichycorporation.gov.in/wh-assets/tccdetails/procurementreports/PR_2024_2025.pdf'],
 "tried":"CAG TN SCM audit pages on cag.gov.in returned 404 (Trichy was not a sampled city). trichysmartcity.in/.com unreachable (earlier). Corporation procurement report 2024-25 has no SCM rows. smartnet.niua.org timed out. Budgets 2024-25 and 2025-26 give only aggregates (Rs 1343.05 lakh and Rs 5917.81 lakh for SCM works)."}
-json.dump(spec,open('/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/tnscripts/trichy.json','w'))
+json.dump(spec,open('./work/tnscripts/trichy.json','w'))

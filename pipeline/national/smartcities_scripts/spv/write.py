@@ -1,5 +1,5 @@
 import json,sys,os
-OUT='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities/spv'
+OUT='./work/national/smartcities/spv'
 def P(title,source,sector=None,cost=None,status=None,agency=None,contractor=None,start=None,completion=None,as_of='2026-12-13'):
     return dict(title=title,sector=sector,cost_rs=cost,status=status,agency=agency,contractor=contractor,start=start,completion=completion,source=source,as_of=as_of)
 def W(city,slug,st,spv,url,projects,srcs,note):

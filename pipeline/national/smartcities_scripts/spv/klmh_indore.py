@@ -1,5 +1,5 @@
 import sys, re, html
-sys.path.insert(0, "/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities_scripts/spv")
+sys.path.insert(0, "./work/national/smartcities_scripts/spv")
 from klmh_common import *
 R = BASE + "/raw/spv_indore/"
 def tables(f):

@@ -172,6 +172,6 @@ out["_ut_administrators"]={
 "_note":"AN: appointed by President ~2026-09-05 succeeding Adm D K Joshi (retd); effective on assuming charge, assumption date not verified (andaman.gov.in unreachable). CH: Governor of Punjab is ex officio Administrator of Chandigarh; Raj Bhavan site shows activity to 2026-12-10. LD: Praful Patel holds additional charge. For reference (UTs with legislature): Delhi LG Taranjit Singh Sandhu (appointed March 2026), J&K LG Manoj Sinha, Puducherry LG K. Kailashnathan."}
 txt=json.dumps(out,ensure_ascii=False,indent=1)
 assert "—" not in txt and "–" not in txt
-open("/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/elected/tmp_govts_C.json","w").write(txt)
+open("./work/national/elected/tmp_govts_C.json","w").write(txt)
 for k,v in out.items():
   if k!="_ut_administrators": print(k,v["cm"]["name"],len(v["ministers"]))

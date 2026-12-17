@@ -1,5 +1,5 @@
 import json
-B='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities/more/'
+B='./work/national/smartcities/more/'
 L60='https://web.archive.org/web/20201101100648/https://smartnet.niua.org/sites/default/files/resources/List-of-Projects-60-Cities.pdf'
 L60O='https://smartnet.niua.org/sites/default/files/resources/List-of-Projects-60-Cities.pdf'
 NOTE="From 'List of Projects of Rs. 100 Crore and above as per SCPs of 60 Smart Cities' (NIUA SmartNet resource, read via Internet Archive copy since smartnet.niua.org times out). SCP proposal cost; not implementation status. Only SCP projects of Rs 100 cr and above are listed in this document."

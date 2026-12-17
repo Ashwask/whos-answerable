@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, "/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities_scripts/spv")
+sys.path.insert(0, "./work/national/smartcities_scripts/spv")
 from klmh_common import *
 u="https://jscljabalpur.org/projects.html"
 names=["Incubation Center","Wright Town Stadium","Mini Sports Complex Shiv Nagar","Mini Sports Complex Shakti Nagar","MR4 Road","Open Air Theater Bhatouli","Gullaua Tal","Gandhi Library","Raja Gokuldas Dharmshala","Ghantaghar"]

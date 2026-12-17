@@ -1,6 +1,6 @@
 """build.py CONFIG.json -> writes cities/<slug>.json. Config: city, slug, scp_txt, scp_url, scp_asof, scp_fix{sl_index:{title,cost_cr,sector}}, scp_drop[idx], extra[rows], scp_matched{idx: extra_row_index}, tried_not_found, extra_sources[]"""
 import sys, json, subprocess, os
-B = '/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national'
+B = './work/national'
 cfg = json.load(open(sys.argv[1]))
 T = json.load(open(B + '/smartcities/more/targets.json'))[cfg['city']]['totals']
 rows = []

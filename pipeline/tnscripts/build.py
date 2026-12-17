@@ -1,5 +1,5 @@
 import json,sys,os
-B='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities/more'
+B='./work/national/smartcities/more'
 spec=json.load(open(sys.argv[1]))
 t=json.load(open(B+'/targets.json'))[spec['city']]['totals']
 keys=["title","sector","cost_rs","status","agency","contractor","start","completion","source","source_type","evidence","as_of","also_in","note"]

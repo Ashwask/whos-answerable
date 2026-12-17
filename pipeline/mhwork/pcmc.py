@@ -1,5 +1,5 @@
 import json
-B='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities/more/'
+B='./work/national/smartcities/more/'
 SCP='https://www.pcmcindia.gov.in/pdf/Proposal_31%20March%202017.pdf'
 TM='https://www.techmahindra.com/insights/news/tech-mahindra-bags-inr-500-crore-smart-city-project-pimpri-chinchwad-municipal-corporation/'
 A='Pimpri Chinchwad Smart City Limited'

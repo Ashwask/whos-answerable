@@ -1,5 +1,5 @@
 import pyarrow.parquet as pq, json, sys
-S='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad'
+S='./work/'
 ABBR={1:'JK',2:'HP',3:'PB',4:'CH',5:'UK',6:'HR',7:'DL',8:'RJ',9:'UP',10:'BR',11:'SK',12:'AR',13:'NL',14:'MN',15:'MZ',16:'TR',17:'ML',18:'AS',19:'WB',20:'JH',21:'OD',22:'CG',23:'MP',24:'GJ',27:'MH',28:'AP',29:'KA',30:'GA',31:'LD',32:'KL',33:'TN',34:'PY',35:'AN',36:'TS',37:'LA',38:'DN'}
 v={}
 for r in pq.read_table(S+'/villages_raw/villages.parquet',columns=['state_lgd','stname','dist_lgd_now','dtname_now']).to_pylist():

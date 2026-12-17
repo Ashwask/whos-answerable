@@ -1,5 +1,5 @@
 import re,glob,json,os
-O='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/fc15_ulb/raw/ocr/CG'
+O='./work/national/fc15_ulb/raw/ocr/CG'
 RX=re.compile(r'^\s*(\d{1,3})[\W_]{0,5}[IJl1]?\s*((?:N\s*N|N\s*P|NP|NN)\.?\s*[A-Za-z][A-Za-z .()\-]*?)\s+(\d{1,5}[.,]\d{2})[\s\-]+\S*\d{6,}')
 out={}
 for doc in sorted(os.listdir(O)):

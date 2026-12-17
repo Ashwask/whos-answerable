@@ -1,6 +1,6 @@
 # usage: python3 write_city.py <spec.json>  ; spec has city fields and projects with cost_lakh/cost_crore helpers
 import json, sys, re
-R='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities/spv/'
+R='./work/national/smartcities/spv/'
 sp=json.load(open(sys.argv[1]))
 keys=['title','sector','cost_rs','status','agency','contractor','start','completion','source','as_of']
 P=[]

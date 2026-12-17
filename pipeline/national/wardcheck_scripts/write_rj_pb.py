@@ -1,5 +1,5 @@
 import json,os
-BASE='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad'
+BASE='./work/'
 OUT=BASE+'/national/wardcheck'
 rows=json.load(open(BASE+'/national/wardcheck_raw/rj/sec_ulb_totals_sep2026.json'))
 sec={r[2]:int(r[3]) for r in rows}

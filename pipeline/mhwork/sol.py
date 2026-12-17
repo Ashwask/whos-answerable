@@ -1,5 +1,5 @@
 import json
-B='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities/more/'
+B='./work/national/smartcities/more/'
 SCP='https://web.archive.org/web/20240623001323/https://smartnet.niua.org/sites/default/files/resources/Solapur_projects.pdf'
 SCPO='https://smartnet.niua.org/sites/default/files/resources/Solapur_projects.pdf'
 CW='https://www.constructionworld.in/urban-infrastructure/smart-cities-projects/Modi-lays-foundation-stone-for-Rs-11-billion-projects-in-Maharashtra/20146'

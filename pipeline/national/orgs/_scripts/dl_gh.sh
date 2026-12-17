@@ -1,5 +1,5 @@
 UA="whos-answerable-civic/0.1 (transparency research)"
-g(){ mkdir -p "/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/orgs/data/$1"; curl -sSfL --retry 3 -A "$UA" "https://raw.githubusercontent.com/$2" -o "/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/orgs/data/$1/$3" && echo "ok $1/$3" || echo "FAIL $2"; sleep 1.1; }
+g(){ mkdir -p "./work/national/orgs/data/$1"; curl -sSfL --retry 3 -A "$UA" "https://raw.githubusercontent.com/$2" -o "./work/national/orgs/data/$1/$3" && echo "ok $1/$3" || echo "FAIL $2"; sleep 1.1; }
 g prs_via_vonter "Vonter/india-representatives-activity/main/csv/Lok%20Sabha.csv" lok_sabha_15_18_summary.csv
 g prs_via_vonter "Vonter/india-representatives-activity/main/csv/Lok%20Sabha/18th.csv" lok_sabha_18_summary.csv
 g prs_via_vonter "Vonter/india-representatives-activity/main/json/Lok%20Sabha/18th.json" lok_sabha_18_full.json

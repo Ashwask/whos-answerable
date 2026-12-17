@@ -1,5 +1,5 @@
 import re,glob,json,os,sys
-O='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/fc15_ulb/raw/ocr/TN'
+O='./work/national/fc15_ulb/raw/ocr/TN'
 ROW=re.compile(r'^\W{0,4}(\d{1,3})\s*[\W_]{0,4}\s*[ijl]?([A-Za-z][A-Za-z .\'()&\-]*?)[\s|{\[\]:;]+(\d[\d ,.\'`]{3,}\d)\W*$')
 def amt(s):
     d=re.sub(r'\D','',s); return int(d) if d else None

@@ -1,5 +1,5 @@
 #!/bin/sh
-W=/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/deepdig
+W=./work/national/deepdig
 for f in $W/dl/works_pdf/bmc_*.pdf; do
   b=$(basename $f .pdf); mkdir -p $W/ocr/$b
   [ -f $W/ocr/$b/.done ] && continue

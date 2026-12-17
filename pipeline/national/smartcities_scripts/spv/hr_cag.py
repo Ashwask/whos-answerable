@@ -1,5 +1,5 @@
 import re, json
-D='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities/raw/spv_faridabad/'
+D='./work/national/smartcities/raw/spv_faridabad/'
 SRC='https://cag.gov.in/uploads/download_audit_report/2025/Report-No-3-of-2025-Haryana-English---13-01-2026-signed-069aac3830a3120.72272611.pdf'
 M=r'(\d{2} \w+ \d{4}|October 17)'
 lines=[]

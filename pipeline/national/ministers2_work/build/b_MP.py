@@ -1,5 +1,5 @@
 import json
-S="/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad"
+S="./work/"
 old=json.load(open(S+"/app/data/in/elected/MP.json"))["govt"]
 P="https://mpvidhansabha.nic.in/16MINISTER_140726.pdf"
 AIR="https://newsonair.gov.in/madhya-pradesh-general-administration-department-issues-notification-on-cabinet-reshuffle/"

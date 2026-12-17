@@ -1,5 +1,5 @@
 import json, re, sys, os
-ROOT='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad'
+ROOT='./work/'
 def norm(s):
     s=(s or '').lower().replace('ward','')
     return re.sub(r'[^a-z0-9ऀ-ॿ]','',s)

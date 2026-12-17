@@ -1,7 +1,7 @@
 import re,sys,urllib.parse,html
 sys.path.insert(0,'.')
 from get import get
-B='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/fc15_ulb'
+B='./work/national/fc15_ulb'
 url='https://uad.cg.gov.in/Home_Pages/14th_15th_Finance.aspx'
 t=open(B+'/raw/cg_fc.html',errors='ignore').read()
 form={}

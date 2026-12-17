@@ -1,5 +1,5 @@
 import json
-B='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities/more/'
+B='./work/national/smartcities/more/'
 AR='https://web.archive.org/web/20191015211515/https://punesmartcity.in/wp-content/uploads/2018/10/Annual-report-2017-18.pdf'
 AR_ORIG='https://punesmartcity.in/wp-content/uploads/2018/10/Annual-report-2017-18.pdf'
 PL='https://web.archive.org/web/20191115052858/https://punesmartcity.in/wp-content/uploads/2018/10/Projects-total-cost.pdf'

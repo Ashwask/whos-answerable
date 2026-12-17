@@ -1,5 +1,5 @@
 import json,re
-B='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/'
+B='./work/'
 d=json.load(open(B+'national/smartcities/more/projects_more.json'))
 m=json.load(open(B+'national/smartcities/ulb_match.json'))
 DASH=re.compile('[–—]')

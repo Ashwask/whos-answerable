@@ -1,5 +1,5 @@
 import sys, os
-sys.path.insert(0, "/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities_scripts/spv")
+sys.path.insert(0, "./work/national/smartcities_scripts/spv")
 from klmh_common import *
 C = {
 "pune": ("Pune","MH","Pune Smart City Development Corporation Limited","https://punesmartcity.in",["https://punesmartcity.in","https://opendata.pmc.gov.in/pmc-reports"],"SPV site punesmartcity.in fails TLS verification (self-signed certificate in chain) and plain HTTP timed out; PMC open data portal reports page listed no PSCDCL project file; smartnet.niua.org timed out."),

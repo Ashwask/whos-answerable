@@ -1,5 +1,5 @@
 import json,sys,os
-B='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad'
+B='./work/'
 def ours(slug):
     return json.load(open(f'{B}/app/data/city/{slug}/wards.json'))
 def write(slug,obj):

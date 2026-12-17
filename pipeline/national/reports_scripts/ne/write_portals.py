@@ -1,7 +1,7 @@
 import json, sys
-sys.path.insert(0,'/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/reports_scripts')
+sys.path.insert(0,'./work/national/reports_scripts')
 from states import ST
-OUT='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/reports/'
+OUT='./work/national/reports/'
 C="2026-12-12"
 IIPA="https://fincomindia.nic.in/asset/doc/commission-reports/16th-FC/studies/commission/Summaries%20of%20Latest%20SFC%20Reports%20by%20IIPA.pdf"
 def P(name,url,owner,kind,pub,mr,fmt): return dict(name=name,url=url,owner=owner,kind=kind,publishes=pub,machine_readable=mr,formats=fmt,status="official",checked=C)

@@ -1,5 +1,5 @@
 import json, re, os, collections, unicodedata
-S='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/officials'
+S='./work/national/officials'
 m=json.load(open(S+'/work/master.json'))
 s3=json.load(open(S+'/work/s3_results.json'))
 gen=json.load(open(S+'/work/gen_results.json'))

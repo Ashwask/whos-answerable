@@ -2,7 +2,7 @@ import json, re, sys, time, os, hashlib, threading, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 import requests
 from bs4 import BeautifulSoup
-S='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/officials'
+S='./work/national/officials'
 UA={'User-Agent':'whos-answerable-civic/0.1 (transparency research)'}
 DL=S+'/dl/s3'; os.makedirs(DL,exist_ok=True)
 master=json.load(open(S+'/work/master.json'))
@@ -52,7 +52,7 @@ def parse(html):
       t=(n.get_text(' ',strip=True),dg.get_text(' ',strip=True))
       if t not in boxes: boxes.append(t)
   return boxes
-import sys as _s; _s.path.insert(0,'/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/officials_scripts')
+import sys as _s; _s.path.insert(0,'./work/national/officials_scripts')
 from pick import pick as pick2
 def _oldpick(boxes):
   for n,dg in boxes:

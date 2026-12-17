@@ -1,5 +1,5 @@
 import re
-d='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/'
+d='./work/'
 s=open(d+'kumara-park.html').read()
 ui=open(d+'w4_ui.js').read().replace('__W4DATA__',open(d+'w4data.js').read())
 a=s.index('function street(id){'); b=s.index('// ---------- Router ----------')

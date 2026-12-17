@@ -1,6 +1,6 @@
 #!/bin/bash
 UA='whos-answerable-civic/0.1 (transparency research)'
-B=/tmp/claude-501/chkb_$$
+B=${TMPDIR:-/tmp}/chkb_$$
 while read u; do [ -z "$u" ] && continue
  rm -f $B
  r=$(curl -s -L -o $B -w '%{http_code}|%{content_type}|%{size_download}|%{url_effective}' -m 45 --max-filesize 40000000 -A "$UA" "$u")

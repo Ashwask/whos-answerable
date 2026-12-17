@@ -1,5 +1,5 @@
 import json,sys,time,urllib.request,datetime
-S='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/'
+S='./work/'
 old=json.load(open(S+'net/allmp.json'))
 reqs=[(x['post'],x['when']) for x in old if x.get('url','').endswith('getTilesData') and x['when']!='init']
 seen=set(); out=[]; diffs=[]

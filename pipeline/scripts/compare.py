@@ -1,5 +1,5 @@
 import json, re, sys
-S="/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/"
+S="./work/"
 mirror=json.load(open(S+"ka_mps.json"))["data"]
 log=json.load(open(S+"net/allmp.json"))
 def num(s): return float(re.sub(r"[^\d.]","",s))

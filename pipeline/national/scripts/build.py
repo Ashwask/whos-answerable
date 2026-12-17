@@ -1,5 +1,5 @@
 import pandas as pd, xlrd, json, re, os, glob, collections
-D='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national'
+D='./work/national'
 DL=D+'/dl/eci'; OUT=D+'/elected'
 AS_OF='2026-12-12'
 ST={ # abbr: (lgd, name)

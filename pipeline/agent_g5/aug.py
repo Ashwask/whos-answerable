@@ -1,6 +1,6 @@
 import json,re,subprocess,sys
-S='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/agent_g5/'
-R='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities/more/raw/'
+S='./work/agent_g5/'
+R='./work/national/smartcities/more/raw/'
 SN='https://smartnet.niua.org/sites/default/files/resources/'
 def ia(ts,name): return f'https://web.archive.org/web/{ts}id_/{SN}{name}', SN+name
 def parse(txt):

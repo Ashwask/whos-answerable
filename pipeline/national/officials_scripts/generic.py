@@ -4,7 +4,7 @@ import requests
 from bs4 import BeautifulSoup
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from pick import isdesg, DESG
-S='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/officials'
+S='./work/national/officials'
 UA={'User-Agent':'whos-answerable-civic/0.1 (transparency research)'}
 DL=S+'/dl/gen'; os.makedirs(DL,exist_ok=True)
 HON=re.compile(r'\b(shri|smt|sri|dr|ms|mr|mrs|sh|kumari|miss|thiru|tmt|km)\b\.?|\bI\.?\s?A\.?\s?S\b|\b(ACS|PCS|HCS|RAS|OAS|WBCS|KAS|MCS|JKAS|NCS|SCS|TCS|APCS|HPAS|DANICS|MPCS|MCS|AJKS)\b|श्री|सुश्री|डॉ|ଶ୍ରୀ|শ্রী',re.I)

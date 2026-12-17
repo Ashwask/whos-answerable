@@ -1,5 +1,5 @@
 import json,re,difflib,os
-B='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad'
+B='./work/'
 OUT=B+'/national/wardcheck'; RAW=B+'/national/wardcheck_raw'
 def ours(slug):
     return json.load(open(f'{B}/app/data/city/{slug}/wards.json'))['wards']

@@ -2,7 +2,7 @@ import json,re,sys,os,hashlib
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from match import match_all
 from parse_tn import parse as tnparse
-N='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national'
+N='./work/national'
 F=N+'/fc15_ulb'; AS_OF='2026-12-12'
 def sha(p): return hashlib.sha256(open(p,'rb').read()).hexdigest()
 def dump(o,p):

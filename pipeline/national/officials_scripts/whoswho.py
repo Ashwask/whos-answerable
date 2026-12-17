@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from pick import isdesg, DESG
 from generic import HON
-S='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/officials'
+S='./work/national/officials'
 UA={'User-Agent':'whos-answerable-civic/0.1 (transparency research)'}
 DL=S+'/dl/ww'; os.makedirs(DL,exist_ok=True)
 ZP=re.compile(r'(chief executive officer|\bC\.?E\.?O\.?\b|मुख्य कार्यकारी अधिकारी|मुख्य कार्यपालन अधिकारी|ಮುಖ್ಯ ಕಾರ್ಯನಿರ್ವಾಹಕ ಅಧಿಕಾರಿ|district development officer|deputy development commissioner|उप विकास आयुक्त)',re.I)

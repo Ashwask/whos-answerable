@@ -1,6 +1,6 @@
 import json,sys,hashlib
 sys.path.insert(0,'..'); from states import ST
-C="2026-12-12"; B='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/reports/'
+C="2026-12-12"; B='./work/national/reports/'
 def sha(f): return hashlib.sha256(open(B+f,'rb').read()).hexdigest()
 def pib(i): return f"https://www.pib.gov.in/PressReleasePage.aspx?PRID={i}"
 def J(title,project,scheme,cost_cr,cost_text,agency,city,year,url,doc_type="project page"):

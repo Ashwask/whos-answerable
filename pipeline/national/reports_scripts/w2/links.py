@@ -1,5 +1,5 @@
 import sys,re,urllib.parse
-sys.path.insert(0,'/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/reports_scripts')
+sys.path.insert(0,'./work/national/reports_scripts')
 import net
 u=sys.argv[1]; pat=sys.argv[2] if len(sys.argv)>2 else '.'
 h=net.get(u)

@@ -1,5 +1,5 @@
 import json,re,difflib
-UM='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/urban_money'
+UM='./work/national/urban_money'
 TYPEW=r'\b(city|municipal|corporation|corp|municipality|mpl|mpty|council|nagar\s*nigam|nagar\s*palika|nagar\s*panchayat|town\s*panchayat|tp|nn|np|n\s*n|n\s*p|parishad|cantonment|board|the|of|town)\b'
 def norm(s):
     s=s.lower(); s=re.sub(r'\(.*?\)','',s); s=re.sub(TYPEW,' ',s)

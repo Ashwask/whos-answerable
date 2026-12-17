@@ -1,5 +1,5 @@
 import json
-S="/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad"
+S="./work/"
 old=json.load(open(S+"/app/data/in/elected/AR.json"))["govt"]
 P="https://arunachalpradesh.gov.in/cabinet-minister.php"
 AIR="https://newsonair.gov.in/wp-content/uploads/2024/06/ita-eng-1.pdf"

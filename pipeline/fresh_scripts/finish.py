@@ -1,5 +1,5 @@
 import json,re
-S='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/'
+S='./work/'
 F=S+'fresh/'
 # MPLADS parsed
 raw=json.load(open(F+'mplads_ka/esakshi_tiles_ka_2026-12-12.json'))

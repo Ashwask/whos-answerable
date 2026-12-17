@@ -25,4 +25,4 @@ spec={"city":"Salem","slug":"salem","projects":rows,
 "gap_extra":"Budget 2023-24 lists 67 completed works (Rs 428.52 cr) plus 24 ongoing (Rs 544.42 cr) = 91 works, Rs 972.94 cr, against 114 projects / Rs 1,861 cr in the national total (national figure likely includes convergence projects). Salem was one of the 7 cities in the CAG TN SCM performance audit (tabled 2026-09-08) which could not be downloaded.",
 "extra_urls":['https://salemcorporation.gov.in/budget.php','https://cms.tn.gov.in/cms_migrated/document/docfiles/maws_e_pn_2023_24.pdf'],
 "tried":"CAG TN SCM audit (cag.gov.in details/126399, 126388; ag1/ag2 Tamil Nadu paths) all returned 404 or 500, so the city appendix could not be read. inkl/The Hindu article 403. salemsmartcity.org exposes no project list (earlier). Budgets 2024-25 to 2026-27 not parsed for time; 2021-22 budget is a scanned book with no SCM list."}
-json.dump(spec,open('/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/tnscripts/salem.json','w'))
+json.dump(spec,open('./work/tnscripts/salem.json','w'))

@@ -1,9 +1,9 @@
 import json, sys
-B='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/reports_scripts'
+B='./work/national/reports_scripts'
 sys.path.insert(0,B)
 from states import ST
 import net
-OUT='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/reports/'
+OUT='./work/national/reports/'
 C="2026-12-12"
 API="https://search.worldbank.org/api/v2/projects?format=json&id={}&fl=lendprojectcost,totalcommamt"
 def WB(pid,title,agency,year,cost_m,commit_m,scheme="Other",city=None):

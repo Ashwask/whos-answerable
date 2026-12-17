@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, "/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities_scripts/spv")
+sys.path.insert(0, "./work/national/smartcities_scripts/spv")
 from klmh_common import *
 src = "https://ujjainsmartcity.com/wp-content/uploads/2023/03/USCL-All-Projects-2023.01.18-Completed.pdf"
 rows = [

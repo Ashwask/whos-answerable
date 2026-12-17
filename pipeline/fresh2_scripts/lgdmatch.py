@@ -1,5 +1,5 @@
 import duckdb, re, difflib
-PQ='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/villages_raw/mgnrega.parquet'
+PQ='./work/villages_raw/mgnrega.parquet'
 def n(s):
     s=(s or '').upper().replace('&',' AND ')
     s=re.sub(r'\b(DISTRICT|DIST)\b','',s)

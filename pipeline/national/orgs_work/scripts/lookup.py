@@ -1,5 +1,5 @@
 import json, re, unicodedata
-B="/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/"
+B="./work/national/"
 def norm(s):
     s=unicodedata.normalize("NFKD",s or "").encode("ascii","ignore").decode().lower()
     s=s.replace("&","and")

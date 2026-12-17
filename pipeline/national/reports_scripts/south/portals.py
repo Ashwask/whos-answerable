@@ -1,7 +1,7 @@
 import json, sys
-sys.path.insert(0, "/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/reports_scripts")
+sys.path.insert(0, "./work/national/reports_scripts")
 from states import ST
-OUT = "/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/reports/"
+OUT = "./work/national/reports/"
 C = "2026-12-12"
 def P(name, url, owner, kind, pub, mr, fmts):
     return {"name": name, "url": url, "owner": owner, "kind": kind, "publishes": pub, "machine_readable": mr, "formats": fmts, "status": "official", "checked": C}

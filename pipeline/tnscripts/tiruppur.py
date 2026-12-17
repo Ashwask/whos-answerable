@@ -31,4 +31,4 @@ spec={"city":"Tiruppur","slug":"tiruppur","projects":rows,
 "gap_extra":"Budget 2023-24 states 28 works under SCM at Rs 986.05 cr; 19 rows found. National total Rs 2,833 cr for 28 projects includes a large convergence item (likely the AMRUT Rs 1,120.57 cr 4th water scheme, not counted here as the source labels it AMRUT).",
 "extra_urls":['https://www.tnurbantree.tn.gov.in/tiruppur/budget-details-2/','https://www.tnurbantree.tn.gov.in/tiruppur/tiruppursmartcitylimited/'],
 "tried":"CAG TN SCM audit (Tiruppur was a sampled city) pages 404 on cag.gov.in. tiruppursmartcity.in down, .com 404 (earlier). tnurbantree Tiruppur Smart City Ltd page has no project list. Other budget years not parsed for time."}
-json.dump(spec,open('/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/tnscripts/tiruppur.json','w'))
+json.dump(spec,open('./work/tnscripts/tiruppur.json','w'))

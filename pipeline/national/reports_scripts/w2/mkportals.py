@@ -1,6 +1,6 @@
 import json,sys
 sys.path.insert(0,'..'); from states import ST
-C="2026-12-12"; OUT='/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/reports/'
+C="2026-12-12"; OUT='./work/national/reports/'
 def P(name,url,owner,kind,pub,mr,fmts): return dict(name=name,url=url,owner=owner,kind=kind,publishes=pub,machine_readable=mr,formats=fmts,status="official",checked=C)
 D={}
 D['GJ']=dict(sfc=dict(name="Gujarat State Finance Commission report",number=None,year=None,url=None,status="np",checked=C,note="No Gujarat SFC report found on any official Gujarat government site. Fourth SFC exists per official references, but its report is not published online as far as found."),

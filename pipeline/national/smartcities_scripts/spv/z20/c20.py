@@ -1,5 +1,5 @@
 import json,re,os
-OUT="/private/tmp/claude-501/-Users-ashwinkulkarni/30baadeb-61a7-4b8d-a1b0-66cf588e12c6/scratchpad/national/smartcities/spv"
+OUT="./work/national/smartcities/spv"
 FETCH="2026-12-13"
 def clean(s):
     if s is None: return None
