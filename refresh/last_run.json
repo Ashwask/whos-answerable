@@ -1,51 +1,51 @@
 {
- "started": "2026-12-14T08:16:37+00:00",
- "finished": "2026-12-14T08:38:21+00:00",
- "runtime_s": 1304.1,
+ "started": "2026-12-21T07:28:45+00:00",
+ "finished": "2026-12-21T07:47:28+00:00",
+ "runtime_s": 1123.1,
  "freshness_update_error": null,
  "datasets": {
   "mplads": {
    "status": "updated",
    "source": "https://mplads.mospi.gov.in/digigov/dashboard.html",
    "old_as_of": "2026-12-14",
-   "new_as_of": "2026-12-14",
+   "new_as_of": "2026-12-21",
    "counts": {
     "mps_old": 768,
     "mps_new": 768,
     "shards_written": 767,
-    "shards_changed": 462,
-    "vendor_payments": 125338,
+    "shards_changed": 675,
+    "vendor_payments": 126858,
     "unmatched_ls_rows": 0
    },
    "error": null,
-   "seconds": 912.7
+   "seconds": 1122.0
   },
   "pmgsy_progress": {
-   "status": "failed",
+   "status": "skipped",
    "source": "https://www.data.gov.in/resource/physical-financial-progress-pradhan-mantri-gram-sadak-yojna-pmgsy-date",
    "old_as_of": null,
    "new_as_of": null,
    "counts": null,
-   "error": "unreachable from runner: api.data.gov.in: network: TimeoutError('timed out') after 5 tries",
-   "seconds": 407.0
+   "error": "DATA_GOV_IN_KEY not set",
+   "seconds": 0.1
   },
   "jjm_tap": {
-   "status": "failed",
+   "status": "skipped",
    "source": "https://www.data.gov.in/catalog/jal-jeevan-mission-jjm",
    "old_as_of": null,
    "new_as_of": null,
    "counts": null,
-   "error": "unreachable from runner: api.data.gov.in: network: TimeoutError('timed out') after 5 tries",
-   "seconds": 647.3
+   "error": "DATA_GOV_IN_KEY not set",
+   "seconds": 0.1
   },
   "mgnrega_watch": {
-   "status": "failed",
+   "status": "skipped",
    "source": "https://api.data.gov.in/resource/ee03643a-ee4c-48c2-ac30-9f2ff26ab722",
    "old_as_of": null,
    "new_as_of": null,
    "counts": null,
-   "error": "time cap reached: per-dataset time cap reached",
-   "seconds": 249.7
+   "error": "DATA_GOV_IN_KEY not set",
+   "seconds": 0.1
   },
   "vonter_bills": {
    "status": "unchanged",
@@ -57,7 +57,7 @@
     "upstream_newer_than_shard": false
    },
    "error": null,
-   "seconds": 0.3
+   "seconds": 0.4
   },
   "vonter_tenders": {
    "status": "unchanged",
@@ -69,7 +69,7 @@
     "upstream_newer_than_shard": false
    },
    "error": null,
-   "seconds": 0.3
+   "seconds": 0.4
   },
   "vonter_grievances": {
    "status": "unchanged",
@@ -81,7 +81,7 @@
     "upstream_newer_than_shard": false
    },
    "error": null,
-   "seconds": 0.3
+   "seconds": 0.4
   },
   "vonter_ka_projects": {
    "status": "unchanged",
@@ -105,7 +105,7 @@
     "upstream_newer_than_shard": false
    },
    "error": null,
-   "seconds": 0.3
+   "seconds": 0.4
   },
   "urbanmorph_city_budgets": {
    "status": "unchanged",
